@@ -1,38 +1,20 @@
-import { prisma } from "../config/database.js";
+export type ProductCategory =
+  | "PUMPS"
+  | "VALVES"
+  | "INSTRUMENTATION"
+  | "ELECTRICAL_EQUIPMENT";
 
-export class PrismaProductRepository {
-  async findAllActive() {
-    return prisma.product.findMany({
-      where: {
-        isActive: true,
-      },
+export interface ProductRecord {
+  id: string;
+  slug: string;
+  category: ProductCategory;
+  isActive: boolean;
+}
 
-      orderBy: {
-        slug: "asc",
-      },
+export interface ProductRepository {
+  findAllActive(): Promise<ProductRecord[]>;
 
-      select: {
-        id: true,
-        slug: true,
-        category: true,
-        isActive: true,
-      },
-    });
-  }
-
-  async findActiveBySlug(slug: string) {
-    return prisma.product.findFirst({
-      where: {
-        slug,
-        isActive: true,
-      },
-
-      select: {
-        id: true,
-        slug: true,
-        category: true,
-        isActive: true,
-      },
-    });
-  }
+  findActiveBySlug(
+    slug: string,
+  ): Promise<ProductRecord | null>;
 }
