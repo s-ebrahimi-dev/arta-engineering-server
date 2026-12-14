@@ -17,7 +17,12 @@ export const createQuoteRequestSchema = Joi.object({
 
   productSlug: Joi.string().trim().min(1).max(160).required(),
 
-  quantity: Joi.number().integer().positive().allow("", null),
+  quantity: Joi.number()
+    .integer()
+    .positive()
+    .allow(null)
+    .empty("")
+    .default(null),
 
   requestType: Joi.string()
     .valid("quotation", "technicalConsultation", "productAvailability", "other")
@@ -37,7 +42,7 @@ export type CreateQuoteRequestBody = {
   country?: string | null;
   jobTitle?: string | null;
   productSlug: string;
-  quantity?: number | null;
+  quantity: number | null;
   requestType:
     | "quotation"
     | "technicalConsultation"
