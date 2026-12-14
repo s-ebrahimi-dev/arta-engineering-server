@@ -4,18 +4,21 @@ import type {
   CreateQuoteRequestRecord,
   QuoteRequestRepository,
 } from "../repositories/quote-request.repository.js";
-
+import type { StoreQuoteAttachmentInput } from "../features/quote-attachments/quote-attachment.storage.js";
+import type { QuoteAttachmentStorage } from "../features/quote-attachments/quote-attachment.storage.js";
+import { validateQuoteAttachment } from "../features/quote-attachments/quote-attachment.validator.js";
 export interface CreateQuoteRequestInput extends Omit<
   CreateQuoteRequestRecord,
-  "productId" | "referenceCode"
+  "productId" | "referenceCode" | "attachments"
 > {
   productSlug: string;
+  attachment: StoreQuoteAttachmentInput | null;
 }
-
 export class QuoteRequestService {
   constructor(
     private readonly quoteRequestRepository: QuoteRequestRepository,
     private readonly productRepository: ProductRepository,
+    private readonly quoteAttachmentStorage: QuoteAttachmentStorage,
   ) {}
 
   async createQuoteRequest(input: CreateQuoteRequestInput) {
@@ -30,15 +33,37 @@ export class QuoteRequestService {
         "The requested product was not found.",
       );
     }
+
+    let storedAttachment = null;
+
+    if (input.attachment) {
+      validateQuoteAttachment(input.attachment.buffer);
+
+      storedAttachment = await this.quoteAttachmentStorage.store(
+        input.attachment,
+      );
+    }
+
     const referenceCode = this.generateReferenceCode();
 
-    const { productSlug, ...requestData } = input;
+    const { productSlug, attachment, ...requestData } = input;
 
-    return this.quoteRequestRepository.create({
-      ...requestData,
-      productId: product.id,
-      referenceCode,
-    });
+    const attachments = storedAttachment ? [storedAttachment] : [];
+
+    try {
+      return await this.quoteRequestRepository.create({
+        ...requestData,
+        productId: product.id,
+        referenceCode,
+        attachments,
+      });
+    } catch (error) {
+      if (storedAttachment) {
+        await this.quoteAttachmentStorage.remove(storedAttachment.storageKey);
+      }
+
+      throw error;
+    }
   }
 
   private generateReferenceCode() {

@@ -27,3 +27,22 @@ export const createQuoteRequestSchema = Joi.object({
 
   locale: Joi.string().valid("fa", "en").required(),
 }).unknown(false);
+
+export type CreateQuoteRequestBody = {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone?: string | null;
+  companyName?: string | null;
+  country?: string | null;
+  jobTitle?: string | null;
+  productSlug: string;
+  quantity?: number | null;
+  requestType:
+    | "quotation"
+    | "technicalConsultation"
+    | "productAvailability"
+    | "other";
+  technicalRequirements?: string | null;
+  locale: "fa" | "en";
+};
