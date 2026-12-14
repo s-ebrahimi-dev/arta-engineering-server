@@ -4,6 +4,7 @@ import productRoutes from "./routes/product.routes.js";
 import { errorHandler } from "./middlewares/error.middleware.js";
 import { notFoundHandler } from "./middlewares/not-found.middleware.js";
 import cors, { type CorsOptions } from "cors";
+import quoteRequestRoutes from "./routes/quote-request.routes.js";
 import "dotenv/config";
 const app = express();
 const allowedOrigins = (process.env.CLIENT_ORIGIN ?? "http://localhost:5173")
@@ -29,6 +30,7 @@ const corsOptions: CorsOptions = {
 app.use(cors(corsOptions));
 app.use(express.json());
 app.use("/api/products", productRoutes);
+app.use("/api/quote-requests", quoteRequestRoutes);
 // Application health check
 app.get("/api/health", (_req, res) => {
   res.status(200).json({
