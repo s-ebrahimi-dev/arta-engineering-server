@@ -59,7 +59,14 @@ export class QuoteRequestService {
       });
     } catch (error) {
       if (storedAttachment) {
-        await this.quoteAttachmentStorage.remove(storedAttachment.storageKey);
+        try {
+          await this.quoteAttachmentStorage.remove(storedAttachment.storageKey);
+        } catch (cleanupError) {
+          console.error(
+            "Failed to remove quote attachment after request creation failed:",
+            cleanupError,
+          );
+        }
       }
 
       throw error;
