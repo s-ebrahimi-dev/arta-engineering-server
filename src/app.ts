@@ -1,6 +1,7 @@
 import express from "express";
 import { prisma } from "./config/database.js";
 import productRoutes from "./routes/product.routes.js";
+import contactInquiryRoutes from "./routes/contact-inquiry.routes.js";
 import { errorHandler } from "./middlewares/error.middleware.js";
 import { notFoundHandler } from "./middlewares/not-found.middleware.js";
 import cors, { type CorsOptions } from "cors";
@@ -31,6 +32,7 @@ app.use(cors(corsOptions));
 app.use(express.json());
 app.use("/api/products", productRoutes);
 app.use("/api/quote-requests", quoteRequestRoutes);
+app.use("/api/contact-inquiries", contactInquiryRoutes);
 // Application health check
 app.get("/api/health", (_req, res) => {
   res.status(200).json({
