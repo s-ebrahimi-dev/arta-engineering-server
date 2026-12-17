@@ -56,3 +56,18 @@ export type QuoteRequest = Prisma.QuoteRequestModel
  * 
  */
 export type QuoteRequestAttachment = Prisma.QuoteRequestAttachmentModel
+/**
+ * Model ContactInquiry
+ * 
+ */
+export type ContactInquiry = Prisma.ContactInquiryModel
+/**
+ * Model ContactInquiryStatusEvent
+ * 
+ */
+export type ContactInquiryStatusEvent = Prisma.ContactInquiryStatusEventModel
+/**
+ * Model EmailOutbox
+ * 
+ */
+export type EmailOutbox = Prisma.EmailOutboxModel

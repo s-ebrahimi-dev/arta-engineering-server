@@ -399,7 +399,10 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 export const ModelName = {
   Product: 'Product',
   QuoteRequest: 'QuoteRequest',
-  QuoteRequestAttachment: 'QuoteRequestAttachment'
+  QuoteRequestAttachment: 'QuoteRequestAttachment',
+  ContactInquiry: 'ContactInquiry',
+  ContactInquiryStatusEvent: 'ContactInquiryStatusEvent',
+  EmailOutbox: 'EmailOutbox'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -415,7 +418,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "product" | "quoteRequest" | "quoteRequestAttachment"
+    modelProps: "product" | "quoteRequest" | "quoteRequestAttachment" | "contactInquiry" | "contactInquiryStatusEvent" | "emailOutbox"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -641,6 +644,228 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ContactInquiry: {
+      payload: Prisma.$ContactInquiryPayload<ExtArgs>
+      fields: Prisma.ContactInquiryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ContactInquiryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContactInquiryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ContactInquiryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContactInquiryPayload>
+        }
+        findFirst: {
+          args: Prisma.ContactInquiryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContactInquiryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ContactInquiryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContactInquiryPayload>
+        }
+        findMany: {
+          args: Prisma.ContactInquiryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContactInquiryPayload>[]
+        }
+        create: {
+          args: Prisma.ContactInquiryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContactInquiryPayload>
+        }
+        createMany: {
+          args: Prisma.ContactInquiryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ContactInquiryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContactInquiryPayload>[]
+        }
+        delete: {
+          args: Prisma.ContactInquiryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContactInquiryPayload>
+        }
+        update: {
+          args: Prisma.ContactInquiryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContactInquiryPayload>
+        }
+        deleteMany: {
+          args: Prisma.ContactInquiryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ContactInquiryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ContactInquiryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContactInquiryPayload>[]
+        }
+        upsert: {
+          args: Prisma.ContactInquiryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContactInquiryPayload>
+        }
+        aggregate: {
+          args: Prisma.ContactInquiryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateContactInquiry>
+        }
+        groupBy: {
+          args: Prisma.ContactInquiryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ContactInquiryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ContactInquiryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ContactInquiryCountAggregateOutputType> | number
+        }
+      }
+    }
+    ContactInquiryStatusEvent: {
+      payload: Prisma.$ContactInquiryStatusEventPayload<ExtArgs>
+      fields: Prisma.ContactInquiryStatusEventFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ContactInquiryStatusEventFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContactInquiryStatusEventPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ContactInquiryStatusEventFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContactInquiryStatusEventPayload>
+        }
+        findFirst: {
+          args: Prisma.ContactInquiryStatusEventFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContactInquiryStatusEventPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ContactInquiryStatusEventFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContactInquiryStatusEventPayload>
+        }
+        findMany: {
+          args: Prisma.ContactInquiryStatusEventFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContactInquiryStatusEventPayload>[]
+        }
+        create: {
+          args: Prisma.ContactInquiryStatusEventCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContactInquiryStatusEventPayload>
+        }
+        createMany: {
+          args: Prisma.ContactInquiryStatusEventCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ContactInquiryStatusEventCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContactInquiryStatusEventPayload>[]
+        }
+        delete: {
+          args: Prisma.ContactInquiryStatusEventDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContactInquiryStatusEventPayload>
+        }
+        update: {
+          args: Prisma.ContactInquiryStatusEventUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContactInquiryStatusEventPayload>
+        }
+        deleteMany: {
+          args: Prisma.ContactInquiryStatusEventDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ContactInquiryStatusEventUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ContactInquiryStatusEventUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContactInquiryStatusEventPayload>[]
+        }
+        upsert: {
+          args: Prisma.ContactInquiryStatusEventUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContactInquiryStatusEventPayload>
+        }
+        aggregate: {
+          args: Prisma.ContactInquiryStatusEventAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateContactInquiryStatusEvent>
+        }
+        groupBy: {
+          args: Prisma.ContactInquiryStatusEventGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ContactInquiryStatusEventGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ContactInquiryStatusEventCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ContactInquiryStatusEventCountAggregateOutputType> | number
+        }
+      }
+    }
+    EmailOutbox: {
+      payload: Prisma.$EmailOutboxPayload<ExtArgs>
+      fields: Prisma.EmailOutboxFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.EmailOutboxFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EmailOutboxPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.EmailOutboxFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EmailOutboxPayload>
+        }
+        findFirst: {
+          args: Prisma.EmailOutboxFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EmailOutboxPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.EmailOutboxFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EmailOutboxPayload>
+        }
+        findMany: {
+          args: Prisma.EmailOutboxFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EmailOutboxPayload>[]
+        }
+        create: {
+          args: Prisma.EmailOutboxCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EmailOutboxPayload>
+        }
+        createMany: {
+          args: Prisma.EmailOutboxCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.EmailOutboxCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EmailOutboxPayload>[]
+        }
+        delete: {
+          args: Prisma.EmailOutboxDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EmailOutboxPayload>
+        }
+        update: {
+          args: Prisma.EmailOutboxUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EmailOutboxPayload>
+        }
+        deleteMany: {
+          args: Prisma.EmailOutboxDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.EmailOutboxUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.EmailOutboxUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EmailOutboxPayload>[]
+        }
+        upsert: {
+          args: Prisma.EmailOutboxUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EmailOutboxPayload>
+        }
+        aggregate: {
+          args: Prisma.EmailOutboxAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateEmailOutbox>
+        }
+        groupBy: {
+          args: Prisma.EmailOutboxGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EmailOutboxGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.EmailOutboxCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EmailOutboxCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -727,6 +952,57 @@ export const QuoteRequestAttachmentScalarFieldEnum = {
 } as const
 
 export type QuoteRequestAttachmentScalarFieldEnum = (typeof QuoteRequestAttachmentScalarFieldEnum)[keyof typeof QuoteRequestAttachmentScalarFieldEnum]
+
+
+export const ContactInquiryScalarFieldEnum = {
+  id: 'id',
+  trackingCode: 'trackingCode',
+  fullName: 'fullName',
+  email: 'email',
+  companyName: 'companyName',
+  subject: 'subject',
+  message: 'message',
+  locale: 'locale',
+  status: 'status',
+  adminActionNonce: 'adminActionNonce',
+  adminActionExpiresAt: 'adminActionExpiresAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ContactInquiryScalarFieldEnum = (typeof ContactInquiryScalarFieldEnum)[keyof typeof ContactInquiryScalarFieldEnum]
+
+
+export const ContactInquiryStatusEventScalarFieldEnum = {
+  id: 'id',
+  contactInquiryId: 'contactInquiryId',
+  fromStatus: 'fromStatus',
+  toStatus: 'toStatus',
+  source: 'source',
+  createdAt: 'createdAt'
+} as const
+
+export type ContactInquiryStatusEventScalarFieldEnum = (typeof ContactInquiryStatusEventScalarFieldEnum)[keyof typeof ContactInquiryStatusEventScalarFieldEnum]
+
+
+export const EmailOutboxScalarFieldEnum = {
+  id: 'id',
+  contactInquiryId: 'contactInquiryId',
+  type: 'type',
+  status: 'status',
+  recipientEmail: 'recipientEmail',
+  replyToEmail: 'replyToEmail',
+  subject: 'subject',
+  attempts: 'attempts',
+  nextAttemptAt: 'nextAttemptAt',
+  lockedAt: 'lockedAt',
+  sentAt: 'sentAt',
+  providerMessageId: 'providerMessageId',
+  lastError: 'lastError',
+  createdAt: 'createdAt'
+} as const
+
+export type EmailOutboxScalarFieldEnum = (typeof EmailOutboxScalarFieldEnum)[keyof typeof EmailOutboxScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -875,6 +1151,62 @@ export type BigIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 
  * Reference to a field of type 'BigInt[]'
  */
 export type ListBigIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BigInt[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ContactInquiryStatus'
+ */
+export type EnumContactInquiryStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ContactInquiryStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'ContactInquiryStatus[]'
+ */
+export type ListEnumContactInquiryStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ContactInquiryStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ContactInquiryStatusChangeSource'
+ */
+export type EnumContactInquiryStatusChangeSourceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ContactInquiryStatusChangeSource'>
+    
+
+
+/**
+ * Reference to a field of type 'ContactInquiryStatusChangeSource[]'
+ */
+export type ListEnumContactInquiryStatusChangeSourceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ContactInquiryStatusChangeSource[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ContactInquiryEmailType'
+ */
+export type EnumContactInquiryEmailTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ContactInquiryEmailType'>
+    
+
+
+/**
+ * Reference to a field of type 'ContactInquiryEmailType[]'
+ */
+export type ListEnumContactInquiryEmailTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ContactInquiryEmailType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'EmailOutboxStatus'
+ */
+export type EnumEmailOutboxStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EmailOutboxStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'EmailOutboxStatus[]'
+ */
+export type ListEnumEmailOutboxStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EmailOutboxStatus[]'>
     
 
 
@@ -1045,6 +1377,9 @@ export type GlobalOmitConfig = {
   product?: Prisma.ProductOmit
   quoteRequest?: Prisma.QuoteRequestOmit
   quoteRequestAttachment?: Prisma.QuoteRequestAttachmentOmit
+  contactInquiry?: Prisma.ContactInquiryOmit
+  contactInquiryStatusEvent?: Prisma.ContactInquiryStatusEventOmit
+  emailOutbox?: Prisma.EmailOutboxOmit
 }
 
 /* Types for Logging */

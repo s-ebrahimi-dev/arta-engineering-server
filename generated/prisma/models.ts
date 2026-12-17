@@ -11,4 +11,7 @@
 export type * from './models/Product.js'
 export type * from './models/QuoteRequest.js'
 export type * from './models/QuoteRequestAttachment.js'
+export type * from './models/ContactInquiry.js'
+export type * from './models/ContactInquiryStatusEvent.js'
+export type * from './models/EmailOutbox.js'
 export type * from './commonInputTypes.js'

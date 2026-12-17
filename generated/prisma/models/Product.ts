@@ -334,9 +334,9 @@ export type ProductMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
-export type ProductNullableScalarRelationFilter = {
-  is?: Prisma.ProductWhereInput | null
-  isNot?: Prisma.ProductWhereInput | null
+export type ProductScalarRelationFilter = {
+  is?: Prisma.ProductWhereInput
+  isNot?: Prisma.ProductWhereInput
 }
 
 export type StringFieldUpdateOperationsInput = {
@@ -361,12 +361,10 @@ export type ProductCreateNestedOneWithoutQuoteRequestsInput = {
   connect?: Prisma.ProductWhereUniqueInput
 }
 
-export type ProductUpdateOneWithoutQuoteRequestsNestedInput = {
+export type ProductUpdateOneRequiredWithoutQuoteRequestsNestedInput = {
   create?: Prisma.XOR<Prisma.ProductCreateWithoutQuoteRequestsInput, Prisma.ProductUncheckedCreateWithoutQuoteRequestsInput>
   connectOrCreate?: Prisma.ProductCreateOrConnectWithoutQuoteRequestsInput
   upsert?: Prisma.ProductUpsertWithoutQuoteRequestsInput
-  disconnect?: Prisma.ProductWhereInput | boolean
-  delete?: Prisma.ProductWhereInput | boolean
   connect?: Prisma.ProductWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutQuoteRequestsInput, Prisma.ProductUpdateWithoutQuoteRequestsInput>, Prisma.ProductUncheckedUpdateWithoutQuoteRequestsInput>
 }

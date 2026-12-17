@@ -53,7 +53,10 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   Product: 'Product',
   QuoteRequest: 'QuoteRequest',
-  QuoteRequestAttachment: 'QuoteRequestAttachment'
+  QuoteRequestAttachment: 'QuoteRequestAttachment',
+  ContactInquiry: 'ContactInquiry',
+  ContactInquiryStatusEvent: 'ContactInquiryStatusEvent',
+  EmailOutbox: 'EmailOutbox'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -119,6 +122,57 @@ export const QuoteRequestAttachmentScalarFieldEnum = {
 } as const
 
 export type QuoteRequestAttachmentScalarFieldEnum = (typeof QuoteRequestAttachmentScalarFieldEnum)[keyof typeof QuoteRequestAttachmentScalarFieldEnum]
+
+
+export const ContactInquiryScalarFieldEnum = {
+  id: 'id',
+  trackingCode: 'trackingCode',
+  fullName: 'fullName',
+  email: 'email',
+  companyName: 'companyName',
+  subject: 'subject',
+  message: 'message',
+  locale: 'locale',
+  status: 'status',
+  adminActionNonce: 'adminActionNonce',
+  adminActionExpiresAt: 'adminActionExpiresAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ContactInquiryScalarFieldEnum = (typeof ContactInquiryScalarFieldEnum)[keyof typeof ContactInquiryScalarFieldEnum]
+
+
+export const ContactInquiryStatusEventScalarFieldEnum = {
+  id: 'id',
+  contactInquiryId: 'contactInquiryId',
+  fromStatus: 'fromStatus',
+  toStatus: 'toStatus',
+  source: 'source',
+  createdAt: 'createdAt'
+} as const
+
+export type ContactInquiryStatusEventScalarFieldEnum = (typeof ContactInquiryStatusEventScalarFieldEnum)[keyof typeof ContactInquiryStatusEventScalarFieldEnum]
+
+
+export const EmailOutboxScalarFieldEnum = {
+  id: 'id',
+  contactInquiryId: 'contactInquiryId',
+  type: 'type',
+  status: 'status',
+  recipientEmail: 'recipientEmail',
+  replyToEmail: 'replyToEmail',
+  subject: 'subject',
+  attempts: 'attempts',
+  nextAttemptAt: 'nextAttemptAt',
+  lockedAt: 'lockedAt',
+  sentAt: 'sentAt',
+  providerMessageId: 'providerMessageId',
+  lastError: 'lastError',
+  createdAt: 'createdAt'
+} as const
+
+export type EmailOutboxScalarFieldEnum = (typeof EmailOutboxScalarFieldEnum)[keyof typeof EmailOutboxScalarFieldEnum]
 
 
 export const SortOrder = {

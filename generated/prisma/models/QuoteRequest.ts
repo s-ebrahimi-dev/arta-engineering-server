@@ -261,7 +261,7 @@ export type QuoteRequestGroupByOutputType = {
   companyName: string | null
   country: string | null
   jobTitle: string | null
-  productId: string | null
+  productId: string
   quantity: number | null
   requestType: $Enums.QuoteRequestType
   technicalRequirements: string | null
@@ -304,7 +304,7 @@ export type QuoteRequestWhereInput = {
   companyName?: Prisma.StringNullableFilter<"QuoteRequest"> | string | null
   country?: Prisma.StringNullableFilter<"QuoteRequest"> | string | null
   jobTitle?: Prisma.StringNullableFilter<"QuoteRequest"> | string | null
-  productId?: Prisma.UuidNullableFilter<"QuoteRequest"> | string | null
+  productId?: Prisma.UuidFilter<"QuoteRequest"> | string
   quantity?: Prisma.IntNullableFilter<"QuoteRequest"> | number | null
   requestType?: Prisma.EnumQuoteRequestTypeFilter<"QuoteRequest"> | $Enums.QuoteRequestType
   technicalRequirements?: Prisma.StringNullableFilter<"QuoteRequest"> | string | null
@@ -312,7 +312,7 @@ export type QuoteRequestWhereInput = {
   status?: Prisma.EnumQuoteRequestStatusFilter<"QuoteRequest"> | $Enums.QuoteRequestStatus
   createdAt?: Prisma.DateTimeFilter<"QuoteRequest"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"QuoteRequest"> | Date | string
-  product?: Prisma.XOR<Prisma.ProductNullableScalarRelationFilter, Prisma.ProductWhereInput> | null
+  product?: Prisma.XOR<Prisma.ProductScalarRelationFilter, Prisma.ProductWhereInput>
   attachments?: Prisma.QuoteRequestAttachmentListRelationFilter
 }
 
@@ -326,7 +326,7 @@ export type QuoteRequestOrderByWithRelationInput = {
   companyName?: Prisma.SortOrderInput | Prisma.SortOrder
   country?: Prisma.SortOrderInput | Prisma.SortOrder
   jobTitle?: Prisma.SortOrderInput | Prisma.SortOrder
-  productId?: Prisma.SortOrderInput | Prisma.SortOrder
+  productId?: Prisma.SortOrder
   quantity?: Prisma.SortOrderInput | Prisma.SortOrder
   requestType?: Prisma.SortOrder
   technicalRequirements?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -351,7 +351,7 @@ export type QuoteRequestWhereUniqueInput = Prisma.AtLeast<{
   companyName?: Prisma.StringNullableFilter<"QuoteRequest"> | string | null
   country?: Prisma.StringNullableFilter<"QuoteRequest"> | string | null
   jobTitle?: Prisma.StringNullableFilter<"QuoteRequest"> | string | null
-  productId?: Prisma.UuidNullableFilter<"QuoteRequest"> | string | null
+  productId?: Prisma.UuidFilter<"QuoteRequest"> | string
   quantity?: Prisma.IntNullableFilter<"QuoteRequest"> | number | null
   requestType?: Prisma.EnumQuoteRequestTypeFilter<"QuoteRequest"> | $Enums.QuoteRequestType
   technicalRequirements?: Prisma.StringNullableFilter<"QuoteRequest"> | string | null
@@ -359,7 +359,7 @@ export type QuoteRequestWhereUniqueInput = Prisma.AtLeast<{
   status?: Prisma.EnumQuoteRequestStatusFilter<"QuoteRequest"> | $Enums.QuoteRequestStatus
   createdAt?: Prisma.DateTimeFilter<"QuoteRequest"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"QuoteRequest"> | Date | string
-  product?: Prisma.XOR<Prisma.ProductNullableScalarRelationFilter, Prisma.ProductWhereInput> | null
+  product?: Prisma.XOR<Prisma.ProductScalarRelationFilter, Prisma.ProductWhereInput>
   attachments?: Prisma.QuoteRequestAttachmentListRelationFilter
 }, "id" | "referenceCode">
 
@@ -373,7 +373,7 @@ export type QuoteRequestOrderByWithAggregationInput = {
   companyName?: Prisma.SortOrderInput | Prisma.SortOrder
   country?: Prisma.SortOrderInput | Prisma.SortOrder
   jobTitle?: Prisma.SortOrderInput | Prisma.SortOrder
-  productId?: Prisma.SortOrderInput | Prisma.SortOrder
+  productId?: Prisma.SortOrder
   quantity?: Prisma.SortOrderInput | Prisma.SortOrder
   requestType?: Prisma.SortOrder
   technicalRequirements?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -401,7 +401,7 @@ export type QuoteRequestScalarWhereWithAggregatesInput = {
   companyName?: Prisma.StringNullableWithAggregatesFilter<"QuoteRequest"> | string | null
   country?: Prisma.StringNullableWithAggregatesFilter<"QuoteRequest"> | string | null
   jobTitle?: Prisma.StringNullableWithAggregatesFilter<"QuoteRequest"> | string | null
-  productId?: Prisma.UuidNullableWithAggregatesFilter<"QuoteRequest"> | string | null
+  productId?: Prisma.UuidWithAggregatesFilter<"QuoteRequest"> | string
   quantity?: Prisma.IntNullableWithAggregatesFilter<"QuoteRequest"> | number | null
   requestType?: Prisma.EnumQuoteRequestTypeWithAggregatesFilter<"QuoteRequest"> | $Enums.QuoteRequestType
   technicalRequirements?: Prisma.StringNullableWithAggregatesFilter<"QuoteRequest"> | string | null
@@ -428,7 +428,7 @@ export type QuoteRequestCreateInput = {
   status?: $Enums.QuoteRequestStatus
   createdAt?: Date | string
   updatedAt?: Date | string
-  product?: Prisma.ProductCreateNestedOneWithoutQuoteRequestsInput
+  product: Prisma.ProductCreateNestedOneWithoutQuoteRequestsInput
   attachments?: Prisma.QuoteRequestAttachmentCreateNestedManyWithoutQuoteRequestInput
 }
 
@@ -442,7 +442,7 @@ export type QuoteRequestUncheckedCreateInput = {
   companyName?: string | null
   country?: string | null
   jobTitle?: string | null
-  productId?: string | null
+  productId: string
   quantity?: number | null
   requestType: $Enums.QuoteRequestType
   technicalRequirements?: string | null
@@ -470,7 +470,7 @@ export type QuoteRequestUpdateInput = {
   status?: Prisma.EnumQuoteRequestStatusFieldUpdateOperationsInput | $Enums.QuoteRequestStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  product?: Prisma.ProductUpdateOneWithoutQuoteRequestsNestedInput
+  product?: Prisma.ProductUpdateOneRequiredWithoutQuoteRequestsNestedInput
   attachments?: Prisma.QuoteRequestAttachmentUpdateManyWithoutQuoteRequestNestedInput
 }
 
@@ -484,7 +484,7 @@ export type QuoteRequestUncheckedUpdateInput = {
   companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jobTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  productId?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   requestType?: Prisma.EnumQuoteRequestTypeFieldUpdateOperationsInput | $Enums.QuoteRequestType
   technicalRequirements?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -505,7 +505,7 @@ export type QuoteRequestCreateManyInput = {
   companyName?: string | null
   country?: string | null
   jobTitle?: string | null
-  productId?: string | null
+  productId: string
   quantity?: number | null
   requestType: $Enums.QuoteRequestType
   technicalRequirements?: string | null
@@ -544,7 +544,7 @@ export type QuoteRequestUncheckedUpdateManyInput = {
   companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jobTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  productId?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   requestType?: Prisma.EnumQuoteRequestTypeFieldUpdateOperationsInput | $Enums.QuoteRequestType
   technicalRequirements?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -796,7 +796,7 @@ export type QuoteRequestScalarWhereInput = {
   companyName?: Prisma.StringNullableFilter<"QuoteRequest"> | string | null
   country?: Prisma.StringNullableFilter<"QuoteRequest"> | string | null
   jobTitle?: Prisma.StringNullableFilter<"QuoteRequest"> | string | null
-  productId?: Prisma.UuidNullableFilter<"QuoteRequest"> | string | null
+  productId?: Prisma.UuidFilter<"QuoteRequest"> | string
   quantity?: Prisma.IntNullableFilter<"QuoteRequest"> | number | null
   requestType?: Prisma.EnumQuoteRequestTypeFilter<"QuoteRequest"> | $Enums.QuoteRequestType
   technicalRequirements?: Prisma.StringNullableFilter<"QuoteRequest"> | string | null
@@ -823,7 +823,7 @@ export type QuoteRequestCreateWithoutAttachmentsInput = {
   status?: $Enums.QuoteRequestStatus
   createdAt?: Date | string
   updatedAt?: Date | string
-  product?: Prisma.ProductCreateNestedOneWithoutQuoteRequestsInput
+  product: Prisma.ProductCreateNestedOneWithoutQuoteRequestsInput
 }
 
 export type QuoteRequestUncheckedCreateWithoutAttachmentsInput = {
@@ -836,7 +836,7 @@ export type QuoteRequestUncheckedCreateWithoutAttachmentsInput = {
   companyName?: string | null
   country?: string | null
   jobTitle?: string | null
-  productId?: string | null
+  productId: string
   quantity?: number | null
   requestType: $Enums.QuoteRequestType
   technicalRequirements?: string | null
@@ -879,7 +879,7 @@ export type QuoteRequestUpdateWithoutAttachmentsInput = {
   status?: Prisma.EnumQuoteRequestStatusFieldUpdateOperationsInput | $Enums.QuoteRequestStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  product?: Prisma.ProductUpdateOneWithoutQuoteRequestsNestedInput
+  product?: Prisma.ProductUpdateOneRequiredWithoutQuoteRequestsNestedInput
 }
 
 export type QuoteRequestUncheckedUpdateWithoutAttachmentsInput = {
@@ -892,7 +892,7 @@ export type QuoteRequestUncheckedUpdateWithoutAttachmentsInput = {
   companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jobTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  productId?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   requestType?: Prisma.EnumQuoteRequestTypeFieldUpdateOperationsInput | $Enums.QuoteRequestType
   technicalRequirements?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1029,7 +1029,7 @@ export type QuoteRequestSelect<ExtArgs extends runtime.Types.Extensions.Internal
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  product?: boolean | Prisma.QuoteRequest$productArgs<ExtArgs>
+  product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
   attachments?: boolean | Prisma.QuoteRequest$attachmentsArgs<ExtArgs>
   _count?: boolean | Prisma.QuoteRequestCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["quoteRequest"]>
@@ -1052,7 +1052,7 @@ export type QuoteRequestSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  product?: boolean | Prisma.QuoteRequest$productArgs<ExtArgs>
+  product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["quoteRequest"]>
 
 export type QuoteRequestSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1073,7 +1073,7 @@ export type QuoteRequestSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  product?: boolean | Prisma.QuoteRequest$productArgs<ExtArgs>
+  product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["quoteRequest"]>
 
 export type QuoteRequestSelectScalar = {
@@ -1098,21 +1098,21 @@ export type QuoteRequestSelectScalar = {
 
 export type QuoteRequestOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "referenceCode" | "firstName" | "lastName" | "email" | "phone" | "companyName" | "country" | "jobTitle" | "productId" | "quantity" | "requestType" | "technicalRequirements" | "locale" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["quoteRequest"]>
 export type QuoteRequestInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  product?: boolean | Prisma.QuoteRequest$productArgs<ExtArgs>
+  product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
   attachments?: boolean | Prisma.QuoteRequest$attachmentsArgs<ExtArgs>
   _count?: boolean | Prisma.QuoteRequestCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type QuoteRequestIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  product?: boolean | Prisma.QuoteRequest$productArgs<ExtArgs>
+  product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
 }
 export type QuoteRequestIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  product?: boolean | Prisma.QuoteRequest$productArgs<ExtArgs>
+  product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
 }
 
 export type $QuoteRequestPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "QuoteRequest"
   objects: {
-    product: Prisma.$ProductPayload<ExtArgs> | null
+    product: Prisma.$ProductPayload<ExtArgs>
     attachments: Prisma.$QuoteRequestAttachmentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -1125,7 +1125,7 @@ export type $QuoteRequestPayload<ExtArgs extends runtime.Types.Extensions.Intern
     companyName: string | null
     country: string | null
     jobTitle: string | null
-    productId: string | null
+    productId: string
     quantity: number | null
     requestType: $Enums.QuoteRequestType
     technicalRequirements: string | null
@@ -1527,7 +1527,7 @@ readonly fields: QuoteRequestFieldRefs;
  */
 export interface Prisma__QuoteRequestClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  product<T extends Prisma.QuoteRequest$productArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.QuoteRequest$productArgs<ExtArgs>>): Prisma.Prisma__ProductClient<runtime.Types.Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  product<T extends Prisma.ProductDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProductDefaultArgs<ExtArgs>>): Prisma.Prisma__ProductClient<runtime.Types.Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   attachments<T extends Prisma.QuoteRequest$attachmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.QuoteRequest$attachmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$QuoteRequestAttachmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1973,25 +1973,6 @@ export type QuoteRequestDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.
    * Limit how many QuoteRequests to delete.
    */
   limit?: number
-}
-
-/**
- * QuoteRequest.product
- */
-export type QuoteRequest$productArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Product
-   */
-  select?: Prisma.ProductSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Product
-   */
-  omit?: Prisma.ProductOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ProductInclude<ExtArgs> | null
-  where?: Prisma.ProductWhereInput
 }
 
 /**

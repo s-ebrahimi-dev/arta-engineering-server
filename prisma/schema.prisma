@@ -36,6 +36,33 @@ enum RequestLocale {
   FA
   EN
 }
+// Contact inquiry statuses
+enum ContactInquiryStatus {
+  RECEIVED
+  UNDER_REVIEW
+  REPLIED
+  CLOSED
+}
+
+// Email types for contact inquiries
+enum ContactInquiryEmailType {
+  ADMIN_NOTIFICATION
+  CUSTOMER_CONFIRMATION
+}
+
+// Email delivery statuses
+enum EmailOutboxStatus {
+  PENDING
+  PROCESSING
+  SENT
+  FAILED
+}
+
+// Source of status changes
+enum ContactInquiryStatusChangeSource {
+  SYSTEM
+  ADMIN_EMAIL_LINK
+}
 
 model Product {
   id       String          @id @default(uuid()) @db.Uuid
@@ -64,7 +91,7 @@ model QuoteRequest {
   country     String? @db.VarChar(100)
   jobTitle    String? @map("job_title") @db.VarChar(100)
 
-  productId             String?          @map("product_id") @db.Uuid
+  productId             String          @map("product_id") @db.Uuid
   quantity              Int?
   requestType           QuoteRequestType @map("request_type")
   technicalRequirements String?          @map("technical_requirements") @db.Text
@@ -75,7 +102,7 @@ model QuoteRequest {
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
 
-  product     Product?                 @relation(fields: [productId], references: [id], onDelete: Restrict)
+  product     Product                 @relation(fields: [productId], references: [id], onDelete: Restrict)
   attachments QuoteRequestAttachment[]
 
   @@index([productId])
@@ -99,4 +126,77 @@ model QuoteRequestAttachment {
 
   @@index([quoteRequestId])
   @@map("quote_request_attachments")
+}
+model ContactInquiry {
+  id           String @id @default(uuid()) @db.Uuid
+  trackingCode String @unique @map("tracking_code") @db.VarChar(32)
+
+  fullName    String  @map("full_name") @db.VarChar(150)
+  email       String  @db.VarChar(254)
+  companyName String? @map("company_name") @db.VarChar(150)
+
+  subject String @db.VarChar(180)
+  message String @db.Text
+
+  locale RequestLocale @default(EN)
+
+  status ContactInquiryStatus @default(RECEIVED)
+
+  // Secure administrative action link
+  adminActionNonce      String   @map("admin_action_nonce") @db.VarChar(64)
+  adminActionExpiresAt  DateTime @map("admin_action_expires_at") @db.Timestamptz(3)
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  statusHistory ContactInquiryStatusEvent[]
+  emailOutbox   EmailOutbox[]
+
+  @@index([status, createdAt])
+  @@map("contact_inquiries")
+}
+
+model ContactInquiryStatusEvent {
+  id               String @id @default(uuid()) @db.Uuid
+  contactInquiryId String @map("contact_inquiry_id") @db.Uuid
+
+  fromStatus ContactInquiryStatus? @map("from_status")
+  toStatus   ContactInquiryStatus  @map("to_status")
+
+  source ContactInquiryStatusChangeSource @default(SYSTEM)
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+ contactInquiry ContactInquiry @relation(fields: [contactInquiryId], references: [id], onDelete: Cascade)
+
+  @@index([contactInquiryId, createdAt])
+  @@map("contact_inquiry_status_events")
+}
+model EmailOutbox {
+  id               String @id @default(uuid()) @db.Uuid
+  contactInquiryId String @map("contact_inquiry_id") @db.Uuid
+
+  type   ContactInquiryEmailType
+  status EmailOutboxStatus @default(PENDING)
+
+  recipientEmail String  @map("recipient_email") @db.VarChar(254)
+  replyToEmail   String? @map("reply_to_email") @db.VarChar(254)
+
+  subject String @db.VarChar(255)
+
+  attempts       Int       @default(0)
+  nextAttemptAt DateTime  @default(now()) @map("next_attempt_at") @db.Timestamptz(3)
+  lockedAt      DateTime? @map("locked_at") @db.Timestamptz(3)
+
+  sentAt           DateTime? @map("sent_at") @db.Timestamptz(3)
+  providerMessageId String?  @map("provider_message_id") @db.VarChar(255)
+  lastError         String?  @map("last_error") @db.Text
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+contactInquiry ContactInquiry @relation(fields: [contactInquiryId], references: [id], onDelete: Cascade)
+
+  @@unique([contactInquiryId, type])
+  @@index([status, nextAttemptAt])
+  @@map("email_outbox")
 }

@@ -45,3 +45,39 @@ export const RequestLocale = {
 } as const
 
 export type RequestLocale = (typeof RequestLocale)[keyof typeof RequestLocale]
+
+
+export const ContactInquiryStatus = {
+  RECEIVED: 'RECEIVED',
+  UNDER_REVIEW: 'UNDER_REVIEW',
+  REPLIED: 'REPLIED',
+  CLOSED: 'CLOSED'
+} as const
+
+export type ContactInquiryStatus = (typeof ContactInquiryStatus)[keyof typeof ContactInquiryStatus]
+
+
+export const ContactInquiryEmailType = {
+  ADMIN_NOTIFICATION: 'ADMIN_NOTIFICATION',
+  CUSTOMER_CONFIRMATION: 'CUSTOMER_CONFIRMATION'
+} as const
+
+export type ContactInquiryEmailType = (typeof ContactInquiryEmailType)[keyof typeof ContactInquiryEmailType]
+
+
+export const EmailOutboxStatus = {
+  PENDING: 'PENDING',
+  PROCESSING: 'PROCESSING',
+  SENT: 'SENT',
+  FAILED: 'FAILED'
+} as const
+
+export type EmailOutboxStatus = (typeof EmailOutboxStatus)[keyof typeof EmailOutboxStatus]
+
+
+export const ContactInquiryStatusChangeSource = {
+  SYSTEM: 'SYSTEM',
+  ADMIN_EMAIL_LINK: 'ADMIN_EMAIL_LINK'
+} as const
+
+export type ContactInquiryStatusChangeSource = (typeof ContactInquiryStatusChangeSource)[keyof typeof ContactInquiryStatusChangeSource]
