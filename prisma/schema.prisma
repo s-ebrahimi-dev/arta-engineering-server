@@ -199,7 +199,7 @@ model EmailOutbox {
 
 contactInquiry ContactInquiry @relation(fields: [contactInquiryId], references: [id], onDelete: Cascade)
 
-  @@unique([contactInquiryId, type])
+ @@index([contactInquiryId, type, createdAt])
   @@index([status, nextAttemptAt])
   @@map("email_outbox")
 }

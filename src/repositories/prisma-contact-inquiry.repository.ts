@@ -1,10 +1,12 @@
 import { prisma } from "../config/database.js";
 
 import type {
-  ContactInquiryRecord,
+  ContactInquiryAdminActionRecord,
   ContactInquiryTrackingRecord,
   CreateContactInquiryRecord,
   CreateContactInquiryRepositoryResult,
+  UpdateContactInquiryStatusFromAdminActionInput,
+  UpdateContactInquiryStatusFromAdminActionResult,
 } from "../features/contact-inquiries/types.js";
 
 import type { ContactInquiryRepository } from "./contact-inquiry.repository.js";
@@ -152,5 +154,86 @@ export class PrismaContactInquiryRepository implements ContactInquiryRepository 
         createdAt: event.createdAt,
       })),
     };
+  }
+
+  // Find Contact Inquiry for Admin Action
+  async findForAdminAction(
+    trackingCode: string,
+  ): Promise<ContactInquiryAdminActionRecord | null> {
+    const inquiry = await prisma.contactInquiry.findUnique({
+      where: {
+        trackingCode,
+      },
+
+      select: {
+        id: true,
+        trackingCode: true,
+        status: true,
+        adminActionNonce: true,
+        adminActionExpiresAt: true,
+        fullName: true,
+        email: true,
+        companyName: true,
+        subject: true,
+        locale: true,
+      },
+    });
+
+    return inquiry;
+  }
+
+  // Update Contact Inquiry Status using Admin Action Token
+  async updateStatusFromAdminAction(
+    input: UpdateContactInquiryStatusFromAdminActionInput,
+  ): Promise<UpdateContactInquiryStatusFromAdminActionResult> {
+    return prisma.$transaction(async (transaction) => {
+      // Consume the current admin action token atomically.
+      const updateResult = await transaction.contactInquiry.updateMany({
+        where: {
+          id: input.id,
+          status: input.expectedStatus,
+          adminActionNonce: input.expectedAdminActionNonce,
+
+          adminActionExpiresAt: {
+            equals: input.expectedAdminActionExpiresAt,
+            gt: input.now,
+          },
+        },
+
+        data: {
+          status: input.newStatus,
+          adminActionNonce: input.newAdminActionNonce,
+          adminActionExpiresAt: input.newAdminActionExpiresAt,
+        },
+      });
+
+      // The token may already have been consumed or expired.
+      if (updateResult.count !== 1) {
+        return "stale";
+      }
+
+      // Record the status transition.
+      await transaction.contactInquiryStatusEvent.create({
+        data: {
+          contactInquiryId: input.id,
+          fromStatus: input.expectedStatus,
+          toStatus: input.newStatus,
+          source: "ADMIN_EMAIL_LINK",
+        },
+      });
+
+      // Queue the next admin notification when required.
+      if (input.nextAdminEmail) {
+        await transaction.emailOutbox.create({
+          data: {
+            contactInquiryId: input.id,
+            ...input.nextAdminEmail,
+            status: "PENDING",
+          },
+        });
+      }
+
+      return "updated";
+    });
   }
 }

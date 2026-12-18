@@ -7,6 +7,8 @@ import type { ContactInquiryService } from "../services/contact-inquiry.service.
 import type {
   CreateContactInquiryBody,
   TrackContactInquiryBody,
+  PreviewContactInquiryAdminActionBody,
+  UpdateContactInquiryStatusBody,
 } from "../validators/contact-inquiry.validator.js";
 
 export class ContactInquiryController {
@@ -80,6 +82,50 @@ export class ContactInquiryController {
           "No inquiry was found with the provided tracking information.",
         );
       }
+
+      res.status(200).json({
+        data: result,
+      });
+    } catch (error) {
+      next(error);
+    }
+  };
+  // POST /api/contact-inquiries/admin-action/preview
+  previewAdminAction = async (
+    req: Request,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> => {
+    try {
+      const body = req.body as PreviewContactInquiryAdminActionBody;
+
+      const result = await this.contactInquiryService.previewAdminAction({
+        trackingCode: body.trackingCode,
+        token: body.token,
+      });
+
+      res.status(200).json({
+        data: result,
+      });
+    } catch (error) {
+      next(error);
+    }
+  };
+  // POST /api/contact-inquiries/admin-action
+  updateStatusFromAdminAction = async (
+    req: Request,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> => {
+    try {
+      const body = req.body as UpdateContactInquiryStatusBody;
+
+      const result =
+        await this.contactInquiryService.updateStatusFromAdminAction({
+          trackingCode: body.trackingCode,
+          token: body.token,
+          status: body.status,
+        });
 
       res.status(200).json({
         data: result,

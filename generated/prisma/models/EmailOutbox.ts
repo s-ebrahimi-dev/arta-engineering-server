@@ -311,7 +311,6 @@ export type EmailOutboxOrderByWithRelationInput = {
 
 export type EmailOutboxWhereUniqueInput = Prisma.AtLeast<{
   id?: string
-  contactInquiryId_type?: Prisma.EmailOutboxContactInquiryIdTypeCompoundUniqueInput
   AND?: Prisma.EmailOutboxWhereInput | Prisma.EmailOutboxWhereInput[]
   OR?: Prisma.EmailOutboxWhereInput[]
   NOT?: Prisma.EmailOutboxWhereInput | Prisma.EmailOutboxWhereInput[]
@@ -329,7 +328,7 @@ export type EmailOutboxWhereUniqueInput = Prisma.AtLeast<{
   lastError?: Prisma.StringNullableFilter<"EmailOutbox"> | string | null
   createdAt?: Prisma.DateTimeFilter<"EmailOutbox"> | Date | string
   contactInquiry?: Prisma.XOR<Prisma.ContactInquiryScalarRelationFilter, Prisma.ContactInquiryWhereInput>
-}, "id" | "contactInquiryId_type">
+}, "id">
 
 export type EmailOutboxOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -499,11 +498,6 @@ export type EmailOutboxListRelationFilter = {
 
 export type EmailOutboxOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
-}
-
-export type EmailOutboxContactInquiryIdTypeCompoundUniqueInput = {
-  contactInquiryId: string
-  type: $Enums.ContactInquiryEmailType
 }
 
 export type EmailOutboxCountOrderByAggregateInput = {
