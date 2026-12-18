@@ -1,6 +1,7 @@
 import Joi from "joi";
 
 export type CreateContactInquiryBody = {
+  idempotencyKey: string;
   fullName: string;
   email: string;
   companyName?: string | null;
@@ -10,6 +11,11 @@ export type CreateContactInquiryBody = {
 };
 
 export const createContactInquirySchema = Joi.object({
+  idempotencyKey: Joi.string()
+    .pattern(
+      /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i,
+    )
+    .required(),
   fullName: Joi.string().trim().min(2).max(150).required(),
 
   email: Joi.string().trim().lowercase().email().max(254).required(),
@@ -34,10 +40,5 @@ export const trackContactInquirySchema = Joi.object({
     .pattern(/^ART-CI-\d{4}-[A-F0-9]{20}$/)
     .required(),
 
-  email: Joi.string()
-    .trim()
-    .lowercase()
-    .email()
-    .max(254)
-    .required(),
+  email: Joi.string().trim().lowercase().email().max(254).required(),
 }).unknown(false);

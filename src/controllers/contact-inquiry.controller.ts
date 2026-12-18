@@ -22,6 +22,7 @@ export class ContactInquiryController {
       const body = req.body as CreateContactInquiryBody;
 
       const input = {
+        idempotencyKey: body.idempotencyKey,
         fullName: body.fullName,
         email: body.email,
         companyName: body.companyName?.trim() || null,
@@ -33,11 +34,24 @@ export class ContactInquiryController {
 
       const result = await this.contactInquiryService.createInquiry(input);
 
-      res.status(201).json({
+      // Same key with different request content
+      if (result.outcome === "conflict") {
+        res.status(409).json({
+          error: {
+            code: "IDEMPOTENCY_KEY_REUSED",
+            message:
+              "This idempotency key has already been used with different request data.",
+          },
+        });
+
+        return;
+      }
+
+      res.status(result.outcome === "created" ? 201 : 200).json({
         data: {
-          trackingCode: result.trackingCode,
-          status: result.status,
-          createdAt: result.createdAt,
+          trackingCode: result.record.trackingCode,
+          status: result.record.status,
+          createdAt: result.record.createdAt,
         },
       });
     } catch (error) {

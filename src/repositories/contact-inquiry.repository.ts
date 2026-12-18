@@ -2,12 +2,13 @@ import type {
   ContactInquiryRecord,
   ContactInquiryTrackingRecord,
   CreateContactInquiryRecord,
+  CreateContactInquiryRepositoryResult,
 } from "../features/contact-inquiries/types.js";
 
 export interface ContactInquiryRepository {
   create(
     input: CreateContactInquiryRecord,
-  ): Promise<ContactInquiryRecord>;
+  ): Promise<CreateContactInquiryRepositoryResult>;
 
   findForTracking(input: {
     trackingCode: string;

@@ -27,6 +27,8 @@ export type AggregateContactInquiry = {
 export type ContactInquiryMinAggregateOutputType = {
   id: string | null
   trackingCode: string | null
+  idempotencyKey: string | null
+  requestHash: string | null
   fullName: string | null
   email: string | null
   companyName: string | null
@@ -43,6 +45,8 @@ export type ContactInquiryMinAggregateOutputType = {
 export type ContactInquiryMaxAggregateOutputType = {
   id: string | null
   trackingCode: string | null
+  idempotencyKey: string | null
+  requestHash: string | null
   fullName: string | null
   email: string | null
   companyName: string | null
@@ -59,6 +63,8 @@ export type ContactInquiryMaxAggregateOutputType = {
 export type ContactInquiryCountAggregateOutputType = {
   id: number
   trackingCode: number
+  idempotencyKey: number
+  requestHash: number
   fullName: number
   email: number
   companyName: number
@@ -77,6 +83,8 @@ export type ContactInquiryCountAggregateOutputType = {
 export type ContactInquiryMinAggregateInputType = {
   id?: true
   trackingCode?: true
+  idempotencyKey?: true
+  requestHash?: true
   fullName?: true
   email?: true
   companyName?: true
@@ -93,6 +101,8 @@ export type ContactInquiryMinAggregateInputType = {
 export type ContactInquiryMaxAggregateInputType = {
   id?: true
   trackingCode?: true
+  idempotencyKey?: true
+  requestHash?: true
   fullName?: true
   email?: true
   companyName?: true
@@ -109,6 +119,8 @@ export type ContactInquiryMaxAggregateInputType = {
 export type ContactInquiryCountAggregateInputType = {
   id?: true
   trackingCode?: true
+  idempotencyKey?: true
+  requestHash?: true
   fullName?: true
   email?: true
   companyName?: true
@@ -198,6 +210,8 @@ export type ContactInquiryGroupByArgs<ExtArgs extends runtime.Types.Extensions.I
 export type ContactInquiryGroupByOutputType = {
   id: string
   trackingCode: string
+  idempotencyKey: string | null
+  requestHash: string | null
   fullName: string
   email: string
   companyName: string | null
@@ -235,6 +249,8 @@ export type ContactInquiryWhereInput = {
   NOT?: Prisma.ContactInquiryWhereInput | Prisma.ContactInquiryWhereInput[]
   id?: Prisma.UuidFilter<"ContactInquiry"> | string
   trackingCode?: Prisma.StringFilter<"ContactInquiry"> | string
+  idempotencyKey?: Prisma.StringNullableFilter<"ContactInquiry"> | string | null
+  requestHash?: Prisma.StringNullableFilter<"ContactInquiry"> | string | null
   fullName?: Prisma.StringFilter<"ContactInquiry"> | string
   email?: Prisma.StringFilter<"ContactInquiry"> | string
   companyName?: Prisma.StringNullableFilter<"ContactInquiry"> | string | null
@@ -253,6 +269,8 @@ export type ContactInquiryWhereInput = {
 export type ContactInquiryOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   trackingCode?: Prisma.SortOrder
+  idempotencyKey?: Prisma.SortOrderInput | Prisma.SortOrder
+  requestHash?: Prisma.SortOrderInput | Prisma.SortOrder
   fullName?: Prisma.SortOrder
   email?: Prisma.SortOrder
   companyName?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -271,9 +289,11 @@ export type ContactInquiryOrderByWithRelationInput = {
 export type ContactInquiryWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   trackingCode?: string
+  idempotencyKey?: string
   AND?: Prisma.ContactInquiryWhereInput | Prisma.ContactInquiryWhereInput[]
   OR?: Prisma.ContactInquiryWhereInput[]
   NOT?: Prisma.ContactInquiryWhereInput | Prisma.ContactInquiryWhereInput[]
+  requestHash?: Prisma.StringNullableFilter<"ContactInquiry"> | string | null
   fullName?: Prisma.StringFilter<"ContactInquiry"> | string
   email?: Prisma.StringFilter<"ContactInquiry"> | string
   companyName?: Prisma.StringNullableFilter<"ContactInquiry"> | string | null
@@ -287,11 +307,13 @@ export type ContactInquiryWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"ContactInquiry"> | Date | string
   statusHistory?: Prisma.ContactInquiryStatusEventListRelationFilter
   emailOutbox?: Prisma.EmailOutboxListRelationFilter
-}, "id" | "trackingCode">
+}, "id" | "trackingCode" | "idempotencyKey">
 
 export type ContactInquiryOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   trackingCode?: Prisma.SortOrder
+  idempotencyKey?: Prisma.SortOrderInput | Prisma.SortOrder
+  requestHash?: Prisma.SortOrderInput | Prisma.SortOrder
   fullName?: Prisma.SortOrder
   email?: Prisma.SortOrder
   companyName?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -314,6 +336,8 @@ export type ContactInquiryScalarWhereWithAggregatesInput = {
   NOT?: Prisma.ContactInquiryScalarWhereWithAggregatesInput | Prisma.ContactInquiryScalarWhereWithAggregatesInput[]
   id?: Prisma.UuidWithAggregatesFilter<"ContactInquiry"> | string
   trackingCode?: Prisma.StringWithAggregatesFilter<"ContactInquiry"> | string
+  idempotencyKey?: Prisma.StringNullableWithAggregatesFilter<"ContactInquiry"> | string | null
+  requestHash?: Prisma.StringNullableWithAggregatesFilter<"ContactInquiry"> | string | null
   fullName?: Prisma.StringWithAggregatesFilter<"ContactInquiry"> | string
   email?: Prisma.StringWithAggregatesFilter<"ContactInquiry"> | string
   companyName?: Prisma.StringNullableWithAggregatesFilter<"ContactInquiry"> | string | null
@@ -330,6 +354,8 @@ export type ContactInquiryScalarWhereWithAggregatesInput = {
 export type ContactInquiryCreateInput = {
   id?: string
   trackingCode: string
+  idempotencyKey?: string | null
+  requestHash?: string | null
   fullName: string
   email: string
   companyName?: string | null
@@ -348,6 +374,8 @@ export type ContactInquiryCreateInput = {
 export type ContactInquiryUncheckedCreateInput = {
   id?: string
   trackingCode: string
+  idempotencyKey?: string | null
+  requestHash?: string | null
   fullName: string
   email: string
   companyName?: string | null
@@ -366,6 +394,8 @@ export type ContactInquiryUncheckedCreateInput = {
 export type ContactInquiryUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   trackingCode?: Prisma.StringFieldUpdateOperationsInput | string
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -384,6 +414,8 @@ export type ContactInquiryUpdateInput = {
 export type ContactInquiryUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   trackingCode?: Prisma.StringFieldUpdateOperationsInput | string
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -402,6 +434,8 @@ export type ContactInquiryUncheckedUpdateInput = {
 export type ContactInquiryCreateManyInput = {
   id?: string
   trackingCode: string
+  idempotencyKey?: string | null
+  requestHash?: string | null
   fullName: string
   email: string
   companyName?: string | null
@@ -418,6 +452,8 @@ export type ContactInquiryCreateManyInput = {
 export type ContactInquiryUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   trackingCode?: Prisma.StringFieldUpdateOperationsInput | string
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -434,6 +470,8 @@ export type ContactInquiryUpdateManyMutationInput = {
 export type ContactInquiryUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   trackingCode?: Prisma.StringFieldUpdateOperationsInput | string
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -450,6 +488,8 @@ export type ContactInquiryUncheckedUpdateManyInput = {
 export type ContactInquiryCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   trackingCode?: Prisma.SortOrder
+  idempotencyKey?: Prisma.SortOrder
+  requestHash?: Prisma.SortOrder
   fullName?: Prisma.SortOrder
   email?: Prisma.SortOrder
   companyName?: Prisma.SortOrder
@@ -466,6 +506,8 @@ export type ContactInquiryCountOrderByAggregateInput = {
 export type ContactInquiryMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   trackingCode?: Prisma.SortOrder
+  idempotencyKey?: Prisma.SortOrder
+  requestHash?: Prisma.SortOrder
   fullName?: Prisma.SortOrder
   email?: Prisma.SortOrder
   companyName?: Prisma.SortOrder
@@ -482,6 +524,8 @@ export type ContactInquiryMaxOrderByAggregateInput = {
 export type ContactInquiryMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   trackingCode?: Prisma.SortOrder
+  idempotencyKey?: Prisma.SortOrder
+  requestHash?: Prisma.SortOrder
   fullName?: Prisma.SortOrder
   email?: Prisma.SortOrder
   companyName?: Prisma.SortOrder
@@ -535,6 +579,8 @@ export type ContactInquiryUpdateOneRequiredWithoutEmailOutboxNestedInput = {
 export type ContactInquiryCreateWithoutStatusHistoryInput = {
   id?: string
   trackingCode: string
+  idempotencyKey?: string | null
+  requestHash?: string | null
   fullName: string
   email: string
   companyName?: string | null
@@ -552,6 +598,8 @@ export type ContactInquiryCreateWithoutStatusHistoryInput = {
 export type ContactInquiryUncheckedCreateWithoutStatusHistoryInput = {
   id?: string
   trackingCode: string
+  idempotencyKey?: string | null
+  requestHash?: string | null
   fullName: string
   email: string
   companyName?: string | null
@@ -585,6 +633,8 @@ export type ContactInquiryUpdateToOneWithWhereWithoutStatusHistoryInput = {
 export type ContactInquiryUpdateWithoutStatusHistoryInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   trackingCode?: Prisma.StringFieldUpdateOperationsInput | string
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -602,6 +652,8 @@ export type ContactInquiryUpdateWithoutStatusHistoryInput = {
 export type ContactInquiryUncheckedUpdateWithoutStatusHistoryInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   trackingCode?: Prisma.StringFieldUpdateOperationsInput | string
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -619,6 +671,8 @@ export type ContactInquiryUncheckedUpdateWithoutStatusHistoryInput = {
 export type ContactInquiryCreateWithoutEmailOutboxInput = {
   id?: string
   trackingCode: string
+  idempotencyKey?: string | null
+  requestHash?: string | null
   fullName: string
   email: string
   companyName?: string | null
@@ -636,6 +690,8 @@ export type ContactInquiryCreateWithoutEmailOutboxInput = {
 export type ContactInquiryUncheckedCreateWithoutEmailOutboxInput = {
   id?: string
   trackingCode: string
+  idempotencyKey?: string | null
+  requestHash?: string | null
   fullName: string
   email: string
   companyName?: string | null
@@ -669,6 +725,8 @@ export type ContactInquiryUpdateToOneWithWhereWithoutEmailOutboxInput = {
 export type ContactInquiryUpdateWithoutEmailOutboxInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   trackingCode?: Prisma.StringFieldUpdateOperationsInput | string
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -686,6 +744,8 @@ export type ContactInquiryUpdateWithoutEmailOutboxInput = {
 export type ContactInquiryUncheckedUpdateWithoutEmailOutboxInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   trackingCode?: Prisma.StringFieldUpdateOperationsInput | string
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -743,6 +803,8 @@ export type ContactInquiryCountOutputTypeCountEmailOutboxArgs<ExtArgs extends ru
 export type ContactInquirySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   trackingCode?: boolean
+  idempotencyKey?: boolean
+  requestHash?: boolean
   fullName?: boolean
   email?: boolean
   companyName?: boolean
@@ -762,6 +824,8 @@ export type ContactInquirySelect<ExtArgs extends runtime.Types.Extensions.Intern
 export type ContactInquirySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   trackingCode?: boolean
+  idempotencyKey?: boolean
+  requestHash?: boolean
   fullName?: boolean
   email?: boolean
   companyName?: boolean
@@ -778,6 +842,8 @@ export type ContactInquirySelectCreateManyAndReturn<ExtArgs extends runtime.Type
 export type ContactInquirySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   trackingCode?: boolean
+  idempotencyKey?: boolean
+  requestHash?: boolean
   fullName?: boolean
   email?: boolean
   companyName?: boolean
@@ -794,6 +860,8 @@ export type ContactInquirySelectUpdateManyAndReturn<ExtArgs extends runtime.Type
 export type ContactInquirySelectScalar = {
   id?: boolean
   trackingCode?: boolean
+  idempotencyKey?: boolean
+  requestHash?: boolean
   fullName?: boolean
   email?: boolean
   companyName?: boolean
@@ -807,7 +875,7 @@ export type ContactInquirySelectScalar = {
   updatedAt?: boolean
 }
 
-export type ContactInquiryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "trackingCode" | "fullName" | "email" | "companyName" | "subject" | "message" | "locale" | "status" | "adminActionNonce" | "adminActionExpiresAt" | "createdAt" | "updatedAt", ExtArgs["result"]["contactInquiry"]>
+export type ContactInquiryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "trackingCode" | "idempotencyKey" | "requestHash" | "fullName" | "email" | "companyName" | "subject" | "message" | "locale" | "status" | "adminActionNonce" | "adminActionExpiresAt" | "createdAt" | "updatedAt", ExtArgs["result"]["contactInquiry"]>
 export type ContactInquiryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   statusHistory?: boolean | Prisma.ContactInquiry$statusHistoryArgs<ExtArgs>
   emailOutbox?: boolean | Prisma.ContactInquiry$emailOutboxArgs<ExtArgs>
@@ -825,6 +893,8 @@ export type $ContactInquiryPayload<ExtArgs extends runtime.Types.Extensions.Inte
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     trackingCode: string
+    idempotencyKey: string | null
+    requestHash: string | null
     fullName: string
     email: string
     companyName: string | null
@@ -1263,6 +1333,8 @@ export interface Prisma__ContactInquiryClient<T, Null = never, ExtArgs extends r
 export interface ContactInquiryFieldRefs {
   readonly id: Prisma.FieldRef<"ContactInquiry", 'String'>
   readonly trackingCode: Prisma.FieldRef<"ContactInquiry", 'String'>
+  readonly idempotencyKey: Prisma.FieldRef<"ContactInquiry", 'String'>
+  readonly requestHash: Prisma.FieldRef<"ContactInquiry", 'String'>
   readonly fullName: Prisma.FieldRef<"ContactInquiry", 'String'>
   readonly email: Prisma.FieldRef<"ContactInquiry", 'String'>
   readonly companyName: Prisma.FieldRef<"ContactInquiry", 'String'>

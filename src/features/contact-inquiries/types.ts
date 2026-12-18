@@ -15,6 +15,8 @@ export type ContactInquiryEmailType =
 
 // Contact Inquiry Form Input
 export interface CreateContactInquiryInput {
+  idempotencyKey: string;
+
   fullName: string;
   email: string;
   companyName: string | null;
@@ -32,9 +34,10 @@ export interface CreateContactInquiryEmailRecord {
 }
 
 // Normalized Contact Inquiry Record
-export interface CreateContactInquiryRecord
-  extends CreateContactInquiryInput {
+export interface CreateContactInquiryRecord extends CreateContactInquiryInput {
   trackingCode: string;
+
+  requestHash: string;
 
   adminActionNonce: string;
   adminActionExpiresAt: Date;
@@ -51,6 +54,19 @@ export interface ContactInquiryRecord {
   updatedAt: Date;
 }
 
+export type CreateContactInquiryRepositoryResult =
+  | {
+      outcome: "created";
+      record: ContactInquiryRecord;
+    }
+  | {
+      outcome: "replayed";
+      record: ContactInquiryRecord;
+    }
+  | {
+      outcome: "conflict";
+    };
+
 // Public Status History Item
 export interface ContactInquiryStatusHistoryItem {
   status: ContactInquiryStatus;
@@ -65,3 +81,40 @@ export interface ContactInquiryTrackingRecord {
   updatedAt: Date;
   statusHistory: ContactInquiryStatusHistoryItem[];
 }
+// Contact Inquiry Admin Action Record
+export interface ContactInquiryAdminActionRecord {
+  id: string;
+  trackingCode: string;
+  status: ContactInquiryStatus;
+
+  adminActionNonce: string;
+  adminActionExpiresAt: Date;
+
+  fullName: string;
+  email: string;
+  companyName: string | null;
+  subject: string;
+  locale: ContactInquiryLocale;
+}
+
+// Update Contact Inquiry Status Input
+export interface UpdateContactInquiryStatusFromAdminActionInput {
+  id: string;
+
+  expectedStatus: ContactInquiryStatus;
+  expectedAdminActionNonce: string;
+  expectedAdminActionExpiresAt: Date;
+
+  now: Date;
+
+  newStatus: ContactInquiryStatus;
+  newAdminActionNonce: string;
+  newAdminActionExpiresAt: Date;
+
+  nextAdminEmail: CreateContactInquiryEmailRecord | null;
+}
+
+// Update Contact Inquiry Status Result
+export type UpdateContactInquiryStatusFromAdminActionResult =
+  | "updated"
+  | "stale";

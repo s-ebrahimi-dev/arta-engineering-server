@@ -1,13 +1,13 @@
-import { randomBytes } from "node:crypto";
-
 import type {
   ContactInquiryRecord,
   ContactInquiryTrackingRecord,
   CreateContactInquiryEmailRecord,
   CreateContactInquiryInput,
+  CreateContactInquiryRepositoryResult,
 } from "../features/contact-inquiries/types.js";
 
 import type { ContactInquiryRepository } from "../repositories/contact-inquiry.repository.js";
+import { createHash, randomBytes } from "node:crypto";
 
 interface ContactInquiryServiceConfig {
   adminEmail: string;
@@ -26,8 +26,9 @@ export class ContactInquiryService {
   // Create Contact Inquiry
   async createInquiry(
     input: CreateContactInquiryInput,
-  ): Promise<ContactInquiryRecord> {
+  ): Promise<CreateContactInquiryRepositoryResult> {
     const normalizedInput: CreateContactInquiryInput = {
+      idempotencyKey: input.idempotencyKey,
       fullName: input.fullName.trim(),
       email: input.email.trim().toLowerCase(),
       companyName: input.companyName?.trim() || null,
@@ -35,7 +36,18 @@ export class ContactInquiryService {
       message: input.message.trim(),
       locale: input.locale,
     };
-
+    const requestHash = createHash("sha256")
+      .update(
+        JSON.stringify({
+          fullName: normalizedInput.fullName,
+          email: normalizedInput.email,
+          companyName: normalizedInput.companyName,
+          subject: normalizedInput.subject,
+          message: normalizedInput.message,
+          locale: normalizedInput.locale,
+        }),
+      )
+      .digest("hex");
     const trackingCode = this.generateTrackingCode();
 
     const adminActionNonce = randomBytes(32).toString("hex");
@@ -63,6 +75,7 @@ export class ContactInquiryService {
     return this.contactInquiryRepository.create({
       ...normalizedInput,
       trackingCode,
+      requestHash,
       adminActionNonce,
       adminActionExpiresAt,
       emails,

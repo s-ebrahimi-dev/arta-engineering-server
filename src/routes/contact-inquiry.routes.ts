@@ -5,10 +5,15 @@ import { ContactInquiryController } from "../controllers/contact-inquiry.control
 import { PrismaContactInquiryRepository } from "../repositories/prisma-contact-inquiry.repository.js";
 
 import { ContactInquiryService } from "../services/contact-inquiry.service.js";
-
+import {
+  contactInquiryCreateRateLimiter,
+  contactInquiryTrackRateLimiter,
+} from "../middlewares/contact-inquiry-rate-limit.middleware.js";
 import { validateBody } from "../middlewares/validate.middleware.js";
-
-import { createContactInquirySchema } from "../validators/contact-inquiry.validator.js";
+import {
+  createContactInquirySchema,
+  trackContactInquirySchema,
+} from "../validators/contact-inquiry.validator.js";
 
 // Dependencies
 const contactInquiryRepository = new PrismaContactInquiryRepository();
@@ -28,9 +33,18 @@ const contactInquiryController = new ContactInquiryController(
 
 const router = Router();
 
+// POST /api/contact-inquiries/track
+router.post(
+  "/track",
+  contactInquiryTrackRateLimiter,
+  validateBody(trackContactInquirySchema),
+  contactInquiryController.track,
+);
+
 // POST /api/contact-inquiries
 router.post(
   "/",
+  contactInquiryCreateRateLimiter,
   validateBody(createContactInquirySchema),
   contactInquiryController.create,
 );

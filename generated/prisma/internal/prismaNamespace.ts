@@ -957,6 +957,8 @@ export type QuoteRequestAttachmentScalarFieldEnum = (typeof QuoteRequestAttachme
 export const ContactInquiryScalarFieldEnum = {
   id: 'id',
   trackingCode: 'trackingCode',
+  idempotencyKey: 'idempotencyKey',
+  requestHash: 'requestHash',
   fullName: 'fullName',
   email: 'email',
   companyName: 'companyName',
