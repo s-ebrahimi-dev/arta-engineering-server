@@ -314,6 +314,7 @@ export type QuoteRequestWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"QuoteRequest"> | Date | string
   product?: Prisma.XOR<Prisma.ProductScalarRelationFilter, Prisma.ProductWhereInput>
   attachments?: Prisma.QuoteRequestAttachmentListRelationFilter
+  emailOutbox?: Prisma.QuoteRequestEmailOutboxListRelationFilter
 }
 
 export type QuoteRequestOrderByWithRelationInput = {
@@ -336,6 +337,7 @@ export type QuoteRequestOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   product?: Prisma.ProductOrderByWithRelationInput
   attachments?: Prisma.QuoteRequestAttachmentOrderByRelationAggregateInput
+  emailOutbox?: Prisma.QuoteRequestEmailOutboxOrderByRelationAggregateInput
 }
 
 export type QuoteRequestWhereUniqueInput = Prisma.AtLeast<{
@@ -361,6 +363,7 @@ export type QuoteRequestWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"QuoteRequest"> | Date | string
   product?: Prisma.XOR<Prisma.ProductScalarRelationFilter, Prisma.ProductWhereInput>
   attachments?: Prisma.QuoteRequestAttachmentListRelationFilter
+  emailOutbox?: Prisma.QuoteRequestEmailOutboxListRelationFilter
 }, "id" | "referenceCode">
 
 export type QuoteRequestOrderByWithAggregationInput = {
@@ -430,6 +433,7 @@ export type QuoteRequestCreateInput = {
   updatedAt?: Date | string
   product: Prisma.ProductCreateNestedOneWithoutQuoteRequestsInput
   attachments?: Prisma.QuoteRequestAttachmentCreateNestedManyWithoutQuoteRequestInput
+  emailOutbox?: Prisma.QuoteRequestEmailOutboxCreateNestedManyWithoutQuoteRequestInput
 }
 
 export type QuoteRequestUncheckedCreateInput = {
@@ -451,6 +455,7 @@ export type QuoteRequestUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   attachments?: Prisma.QuoteRequestAttachmentUncheckedCreateNestedManyWithoutQuoteRequestInput
+  emailOutbox?: Prisma.QuoteRequestEmailOutboxUncheckedCreateNestedManyWithoutQuoteRequestInput
 }
 
 export type QuoteRequestUpdateInput = {
@@ -472,6 +477,7 @@ export type QuoteRequestUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   product?: Prisma.ProductUpdateOneRequiredWithoutQuoteRequestsNestedInput
   attachments?: Prisma.QuoteRequestAttachmentUpdateManyWithoutQuoteRequestNestedInput
+  emailOutbox?: Prisma.QuoteRequestEmailOutboxUpdateManyWithoutQuoteRequestNestedInput
 }
 
 export type QuoteRequestUncheckedUpdateInput = {
@@ -493,6 +499,7 @@ export type QuoteRequestUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attachments?: Prisma.QuoteRequestAttachmentUncheckedUpdateManyWithoutQuoteRequestNestedInput
+  emailOutbox?: Prisma.QuoteRequestEmailOutboxUncheckedUpdateManyWithoutQuoteRequestNestedInput
 }
 
 export type QuoteRequestCreateManyInput = {
@@ -717,6 +724,20 @@ export type QuoteRequestUpdateOneRequiredWithoutAttachmentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.QuoteRequestUpdateToOneWithWhereWithoutAttachmentsInput, Prisma.QuoteRequestUpdateWithoutAttachmentsInput>, Prisma.QuoteRequestUncheckedUpdateWithoutAttachmentsInput>
 }
 
+export type QuoteRequestCreateNestedOneWithoutEmailOutboxInput = {
+  create?: Prisma.XOR<Prisma.QuoteRequestCreateWithoutEmailOutboxInput, Prisma.QuoteRequestUncheckedCreateWithoutEmailOutboxInput>
+  connectOrCreate?: Prisma.QuoteRequestCreateOrConnectWithoutEmailOutboxInput
+  connect?: Prisma.QuoteRequestWhereUniqueInput
+}
+
+export type QuoteRequestUpdateOneRequiredWithoutEmailOutboxNestedInput = {
+  create?: Prisma.XOR<Prisma.QuoteRequestCreateWithoutEmailOutboxInput, Prisma.QuoteRequestUncheckedCreateWithoutEmailOutboxInput>
+  connectOrCreate?: Prisma.QuoteRequestCreateOrConnectWithoutEmailOutboxInput
+  upsert?: Prisma.QuoteRequestUpsertWithoutEmailOutboxInput
+  connect?: Prisma.QuoteRequestWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.QuoteRequestUpdateToOneWithWhereWithoutEmailOutboxInput, Prisma.QuoteRequestUpdateWithoutEmailOutboxInput>, Prisma.QuoteRequestUncheckedUpdateWithoutEmailOutboxInput>
+}
+
 export type QuoteRequestCreateWithoutProductInput = {
   id?: string
   referenceCode: string
@@ -735,6 +756,7 @@ export type QuoteRequestCreateWithoutProductInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   attachments?: Prisma.QuoteRequestAttachmentCreateNestedManyWithoutQuoteRequestInput
+  emailOutbox?: Prisma.QuoteRequestEmailOutboxCreateNestedManyWithoutQuoteRequestInput
 }
 
 export type QuoteRequestUncheckedCreateWithoutProductInput = {
@@ -755,6 +777,7 @@ export type QuoteRequestUncheckedCreateWithoutProductInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   attachments?: Prisma.QuoteRequestAttachmentUncheckedCreateNestedManyWithoutQuoteRequestInput
+  emailOutbox?: Prisma.QuoteRequestEmailOutboxUncheckedCreateNestedManyWithoutQuoteRequestInput
 }
 
 export type QuoteRequestCreateOrConnectWithoutProductInput = {
@@ -824,6 +847,7 @@ export type QuoteRequestCreateWithoutAttachmentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   product: Prisma.ProductCreateNestedOneWithoutQuoteRequestsInput
+  emailOutbox?: Prisma.QuoteRequestEmailOutboxCreateNestedManyWithoutQuoteRequestInput
 }
 
 export type QuoteRequestUncheckedCreateWithoutAttachmentsInput = {
@@ -844,6 +868,7 @@ export type QuoteRequestUncheckedCreateWithoutAttachmentsInput = {
   status?: $Enums.QuoteRequestStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  emailOutbox?: Prisma.QuoteRequestEmailOutboxUncheckedCreateNestedManyWithoutQuoteRequestInput
 }
 
 export type QuoteRequestCreateOrConnectWithoutAttachmentsInput = {
@@ -880,6 +905,7 @@ export type QuoteRequestUpdateWithoutAttachmentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   product?: Prisma.ProductUpdateOneRequiredWithoutQuoteRequestsNestedInput
+  emailOutbox?: Prisma.QuoteRequestEmailOutboxUpdateManyWithoutQuoteRequestNestedInput
 }
 
 export type QuoteRequestUncheckedUpdateWithoutAttachmentsInput = {
@@ -900,6 +926,107 @@ export type QuoteRequestUncheckedUpdateWithoutAttachmentsInput = {
   status?: Prisma.EnumQuoteRequestStatusFieldUpdateOperationsInput | $Enums.QuoteRequestStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  emailOutbox?: Prisma.QuoteRequestEmailOutboxUncheckedUpdateManyWithoutQuoteRequestNestedInput
+}
+
+export type QuoteRequestCreateWithoutEmailOutboxInput = {
+  id?: string
+  referenceCode: string
+  firstName: string
+  lastName: string
+  email: string
+  phone?: string | null
+  companyName?: string | null
+  country?: string | null
+  jobTitle?: string | null
+  quantity?: number | null
+  requestType: $Enums.QuoteRequestType
+  technicalRequirements?: string | null
+  locale?: $Enums.RequestLocale
+  status?: $Enums.QuoteRequestStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  product: Prisma.ProductCreateNestedOneWithoutQuoteRequestsInput
+  attachments?: Prisma.QuoteRequestAttachmentCreateNestedManyWithoutQuoteRequestInput
+}
+
+export type QuoteRequestUncheckedCreateWithoutEmailOutboxInput = {
+  id?: string
+  referenceCode: string
+  firstName: string
+  lastName: string
+  email: string
+  phone?: string | null
+  companyName?: string | null
+  country?: string | null
+  jobTitle?: string | null
+  productId: string
+  quantity?: number | null
+  requestType: $Enums.QuoteRequestType
+  technicalRequirements?: string | null
+  locale?: $Enums.RequestLocale
+  status?: $Enums.QuoteRequestStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  attachments?: Prisma.QuoteRequestAttachmentUncheckedCreateNestedManyWithoutQuoteRequestInput
+}
+
+export type QuoteRequestCreateOrConnectWithoutEmailOutboxInput = {
+  where: Prisma.QuoteRequestWhereUniqueInput
+  create: Prisma.XOR<Prisma.QuoteRequestCreateWithoutEmailOutboxInput, Prisma.QuoteRequestUncheckedCreateWithoutEmailOutboxInput>
+}
+
+export type QuoteRequestUpsertWithoutEmailOutboxInput = {
+  update: Prisma.XOR<Prisma.QuoteRequestUpdateWithoutEmailOutboxInput, Prisma.QuoteRequestUncheckedUpdateWithoutEmailOutboxInput>
+  create: Prisma.XOR<Prisma.QuoteRequestCreateWithoutEmailOutboxInput, Prisma.QuoteRequestUncheckedCreateWithoutEmailOutboxInput>
+  where?: Prisma.QuoteRequestWhereInput
+}
+
+export type QuoteRequestUpdateToOneWithWhereWithoutEmailOutboxInput = {
+  where?: Prisma.QuoteRequestWhereInput
+  data: Prisma.XOR<Prisma.QuoteRequestUpdateWithoutEmailOutboxInput, Prisma.QuoteRequestUncheckedUpdateWithoutEmailOutboxInput>
+}
+
+export type QuoteRequestUpdateWithoutEmailOutboxInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  referenceCode?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  requestType?: Prisma.EnumQuoteRequestTypeFieldUpdateOperationsInput | $Enums.QuoteRequestType
+  technicalRequirements?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  locale?: Prisma.EnumRequestLocaleFieldUpdateOperationsInput | $Enums.RequestLocale
+  status?: Prisma.EnumQuoteRequestStatusFieldUpdateOperationsInput | $Enums.QuoteRequestStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  product?: Prisma.ProductUpdateOneRequiredWithoutQuoteRequestsNestedInput
+  attachments?: Prisma.QuoteRequestAttachmentUpdateManyWithoutQuoteRequestNestedInput
+}
+
+export type QuoteRequestUncheckedUpdateWithoutEmailOutboxInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  referenceCode?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  productId?: Prisma.StringFieldUpdateOperationsInput | string
+  quantity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  requestType?: Prisma.EnumQuoteRequestTypeFieldUpdateOperationsInput | $Enums.QuoteRequestType
+  technicalRequirements?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  locale?: Prisma.EnumRequestLocaleFieldUpdateOperationsInput | $Enums.RequestLocale
+  status?: Prisma.EnumQuoteRequestStatusFieldUpdateOperationsInput | $Enums.QuoteRequestStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attachments?: Prisma.QuoteRequestAttachmentUncheckedUpdateManyWithoutQuoteRequestNestedInput
 }
 
 export type QuoteRequestCreateManyProductInput = {
@@ -939,6 +1066,7 @@ export type QuoteRequestUpdateWithoutProductInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attachments?: Prisma.QuoteRequestAttachmentUpdateManyWithoutQuoteRequestNestedInput
+  emailOutbox?: Prisma.QuoteRequestEmailOutboxUpdateManyWithoutQuoteRequestNestedInput
 }
 
 export type QuoteRequestUncheckedUpdateWithoutProductInput = {
@@ -959,6 +1087,7 @@ export type QuoteRequestUncheckedUpdateWithoutProductInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attachments?: Prisma.QuoteRequestAttachmentUncheckedUpdateManyWithoutQuoteRequestNestedInput
+  emailOutbox?: Prisma.QuoteRequestEmailOutboxUncheckedUpdateManyWithoutQuoteRequestNestedInput
 }
 
 export type QuoteRequestUncheckedUpdateManyWithoutProductInput = {
@@ -987,10 +1116,12 @@ export type QuoteRequestUncheckedUpdateManyWithoutProductInput = {
 
 export type QuoteRequestCountOutputType = {
   attachments: number
+  emailOutbox: number
 }
 
 export type QuoteRequestCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   attachments?: boolean | QuoteRequestCountOutputTypeCountAttachmentsArgs
+  emailOutbox?: boolean | QuoteRequestCountOutputTypeCountEmailOutboxArgs
 }
 
 /**
@@ -1008,6 +1139,13 @@ export type QuoteRequestCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types
  */
 export type QuoteRequestCountOutputTypeCountAttachmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.QuoteRequestAttachmentWhereInput
+}
+
+/**
+ * QuoteRequestCountOutputType without action
+ */
+export type QuoteRequestCountOutputTypeCountEmailOutboxArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.QuoteRequestEmailOutboxWhereInput
 }
 
 
@@ -1031,6 +1169,7 @@ export type QuoteRequestSelect<ExtArgs extends runtime.Types.Extensions.Internal
   updatedAt?: boolean
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
   attachments?: boolean | Prisma.QuoteRequest$attachmentsArgs<ExtArgs>
+  emailOutbox?: boolean | Prisma.QuoteRequest$emailOutboxArgs<ExtArgs>
   _count?: boolean | Prisma.QuoteRequestCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["quoteRequest"]>
 
@@ -1100,6 +1239,7 @@ export type QuoteRequestOmit<ExtArgs extends runtime.Types.Extensions.InternalAr
 export type QuoteRequestInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
   attachments?: boolean | Prisma.QuoteRequest$attachmentsArgs<ExtArgs>
+  emailOutbox?: boolean | Prisma.QuoteRequest$emailOutboxArgs<ExtArgs>
   _count?: boolean | Prisma.QuoteRequestCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type QuoteRequestIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1114,6 +1254,7 @@ export type $QuoteRequestPayload<ExtArgs extends runtime.Types.Extensions.Intern
   objects: {
     product: Prisma.$ProductPayload<ExtArgs>
     attachments: Prisma.$QuoteRequestAttachmentPayload<ExtArgs>[]
+    emailOutbox: Prisma.$QuoteRequestEmailOutboxPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1529,6 +1670,7 @@ export interface Prisma__QuoteRequestClient<T, Null = never, ExtArgs extends run
   readonly [Symbol.toStringTag]: "PrismaPromise"
   product<T extends Prisma.ProductDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProductDefaultArgs<ExtArgs>>): Prisma.Prisma__ProductClient<runtime.Types.Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   attachments<T extends Prisma.QuoteRequest$attachmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.QuoteRequest$attachmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$QuoteRequestAttachmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  emailOutbox<T extends Prisma.QuoteRequest$emailOutboxArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.QuoteRequest$emailOutboxArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$QuoteRequestEmailOutboxPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1997,6 +2139,30 @@ export type QuoteRequest$attachmentsArgs<ExtArgs extends runtime.Types.Extension
   take?: number
   skip?: number
   distinct?: Prisma.QuoteRequestAttachmentScalarFieldEnum | Prisma.QuoteRequestAttachmentScalarFieldEnum[]
+}
+
+/**
+ * QuoteRequest.emailOutbox
+ */
+export type QuoteRequest$emailOutboxArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the QuoteRequestEmailOutbox
+   */
+  select?: Prisma.QuoteRequestEmailOutboxSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the QuoteRequestEmailOutbox
+   */
+  omit?: Prisma.QuoteRequestEmailOutboxOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.QuoteRequestEmailOutboxInclude<ExtArgs> | null
+  where?: Prisma.QuoteRequestEmailOutboxWhereInput
+  orderBy?: Prisma.QuoteRequestEmailOutboxOrderByWithRelationInput | Prisma.QuoteRequestEmailOutboxOrderByWithRelationInput[]
+  cursor?: Prisma.QuoteRequestEmailOutboxWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.QuoteRequestEmailOutboxScalarFieldEnum | Prisma.QuoteRequestEmailOutboxScalarFieldEnum[]
 }
 
 /**

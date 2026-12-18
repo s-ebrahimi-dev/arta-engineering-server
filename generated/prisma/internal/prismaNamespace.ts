@@ -402,7 +402,8 @@ export const ModelName = {
   QuoteRequestAttachment: 'QuoteRequestAttachment',
   ContactInquiry: 'ContactInquiry',
   ContactInquiryStatusEvent: 'ContactInquiryStatusEvent',
-  EmailOutbox: 'EmailOutbox'
+  EmailOutbox: 'EmailOutbox',
+  QuoteRequestEmailOutbox: 'QuoteRequestEmailOutbox'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -418,7 +419,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "product" | "quoteRequest" | "quoteRequestAttachment" | "contactInquiry" | "contactInquiryStatusEvent" | "emailOutbox"
+    modelProps: "product" | "quoteRequest" | "quoteRequestAttachment" | "contactInquiry" | "contactInquiryStatusEvent" | "emailOutbox" | "quoteRequestEmailOutbox"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -866,6 +867,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    QuoteRequestEmailOutbox: {
+      payload: Prisma.$QuoteRequestEmailOutboxPayload<ExtArgs>
+      fields: Prisma.QuoteRequestEmailOutboxFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.QuoteRequestEmailOutboxFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuoteRequestEmailOutboxPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.QuoteRequestEmailOutboxFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuoteRequestEmailOutboxPayload>
+        }
+        findFirst: {
+          args: Prisma.QuoteRequestEmailOutboxFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuoteRequestEmailOutboxPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.QuoteRequestEmailOutboxFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuoteRequestEmailOutboxPayload>
+        }
+        findMany: {
+          args: Prisma.QuoteRequestEmailOutboxFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuoteRequestEmailOutboxPayload>[]
+        }
+        create: {
+          args: Prisma.QuoteRequestEmailOutboxCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuoteRequestEmailOutboxPayload>
+        }
+        createMany: {
+          args: Prisma.QuoteRequestEmailOutboxCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.QuoteRequestEmailOutboxCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuoteRequestEmailOutboxPayload>[]
+        }
+        delete: {
+          args: Prisma.QuoteRequestEmailOutboxDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuoteRequestEmailOutboxPayload>
+        }
+        update: {
+          args: Prisma.QuoteRequestEmailOutboxUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuoteRequestEmailOutboxPayload>
+        }
+        deleteMany: {
+          args: Prisma.QuoteRequestEmailOutboxDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.QuoteRequestEmailOutboxUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.QuoteRequestEmailOutboxUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuoteRequestEmailOutboxPayload>[]
+        }
+        upsert: {
+          args: Prisma.QuoteRequestEmailOutboxUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuoteRequestEmailOutboxPayload>
+        }
+        aggregate: {
+          args: Prisma.QuoteRequestEmailOutboxAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateQuoteRequestEmailOutbox>
+        }
+        groupBy: {
+          args: Prisma.QuoteRequestEmailOutboxGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.QuoteRequestEmailOutboxGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.QuoteRequestEmailOutboxCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.QuoteRequestEmailOutboxCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1005,6 +1080,26 @@ export const EmailOutboxScalarFieldEnum = {
 } as const
 
 export type EmailOutboxScalarFieldEnum = (typeof EmailOutboxScalarFieldEnum)[keyof typeof EmailOutboxScalarFieldEnum]
+
+
+export const QuoteRequestEmailOutboxScalarFieldEnum = {
+  id: 'id',
+  quoteRequestId: 'quoteRequestId',
+  type: 'type',
+  status: 'status',
+  recipientEmail: 'recipientEmail',
+  replyToEmail: 'replyToEmail',
+  subject: 'subject',
+  attempts: 'attempts',
+  nextAttemptAt: 'nextAttemptAt',
+  lockedAt: 'lockedAt',
+  sentAt: 'sentAt',
+  providerMessageId: 'providerMessageId',
+  lastError: 'lastError',
+  createdAt: 'createdAt'
+} as const
+
+export type QuoteRequestEmailOutboxScalarFieldEnum = (typeof QuoteRequestEmailOutboxScalarFieldEnum)[keyof typeof QuoteRequestEmailOutboxScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1213,6 +1308,20 @@ export type ListEnumEmailOutboxStatusFieldRefInput<$PrismaModel> = FieldRefInput
 
 
 /**
+ * Reference to a field of type 'QuoteRequestEmailType'
+ */
+export type EnumQuoteRequestEmailTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QuoteRequestEmailType'>
+    
+
+
+/**
+ * Reference to a field of type 'QuoteRequestEmailType[]'
+ */
+export type ListEnumQuoteRequestEmailTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QuoteRequestEmailType[]'>
+    
+
+
+/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -1382,6 +1491,7 @@ export type GlobalOmitConfig = {
   contactInquiry?: Prisma.ContactInquiryOmit
   contactInquiryStatusEvent?: Prisma.ContactInquiryStatusEventOmit
   emailOutbox?: Prisma.EmailOutboxOmit
+  quoteRequestEmailOutbox?: Prisma.QuoteRequestEmailOutboxOmit
 }
 
 /* Types for Logging */

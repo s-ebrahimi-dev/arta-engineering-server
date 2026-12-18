@@ -56,7 +56,8 @@ export const ModelName = {
   QuoteRequestAttachment: 'QuoteRequestAttachment',
   ContactInquiry: 'ContactInquiry',
   ContactInquiryStatusEvent: 'ContactInquiryStatusEvent',
-  EmailOutbox: 'EmailOutbox'
+  EmailOutbox: 'EmailOutbox',
+  QuoteRequestEmailOutbox: 'QuoteRequestEmailOutbox'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -175,6 +176,26 @@ export const EmailOutboxScalarFieldEnum = {
 } as const
 
 export type EmailOutboxScalarFieldEnum = (typeof EmailOutboxScalarFieldEnum)[keyof typeof EmailOutboxScalarFieldEnum]
+
+
+export const QuoteRequestEmailOutboxScalarFieldEnum = {
+  id: 'id',
+  quoteRequestId: 'quoteRequestId',
+  type: 'type',
+  status: 'status',
+  recipientEmail: 'recipientEmail',
+  replyToEmail: 'replyToEmail',
+  subject: 'subject',
+  attempts: 'attempts',
+  nextAttemptAt: 'nextAttemptAt',
+  lockedAt: 'lockedAt',
+  sentAt: 'sentAt',
+  providerMessageId: 'providerMessageId',
+  lastError: 'lastError',
+  createdAt: 'createdAt'
+} as const
+
+export type QuoteRequestEmailOutboxScalarFieldEnum = (typeof QuoteRequestEmailOutboxScalarFieldEnum)[keyof typeof QuoteRequestEmailOutboxScalarFieldEnum]
 
 
 export const SortOrder = {

@@ -1,3 +1,9 @@
+export interface CreateQuoteRequestEmailRecord {
+  type: "ADMIN_NOTIFICATION" | "CUSTOMER_CONFIRMATION";
+  recipientEmail: string;
+  replyToEmail: string | null;
+  subject: string;
+}
 export interface CreateQuoteRequestAttachmentRecord {
   originalFilename: string;
   storedFilename: string;
@@ -31,6 +37,7 @@ export interface CreateQuoteRequestRecord {
   locale: "FA" | "EN";
 
   attachments: CreateQuoteRequestAttachmentRecord[];
+  emails: CreateQuoteRequestEmailRecord[];
 }
 
 export interface QuoteRequestRecord {
@@ -41,7 +48,5 @@ export interface QuoteRequestRecord {
 }
 
 export interface QuoteRequestRepository {
-  create(
-    input: CreateQuoteRequestRecord,
-  ): Promise<QuoteRequestRecord>;
+  create(input: CreateQuoteRequestRecord): Promise<QuoteRequestRecord>;
 }

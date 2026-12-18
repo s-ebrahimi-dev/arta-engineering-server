@@ -56,6 +56,16 @@ export class EtherealEmailProvider implements EmailProvider {
       subject: message.subject,
       text: message.text,
       html: message.html,
+
+      ...(message.attachments?.length
+        ? {
+            attachments: message.attachments.map((attachment) => ({
+              filename: attachment.filename,
+              content: attachment.content,
+              contentType: attachment.contentType,
+            })),
+          }
+        : {}),
     });
 
     const previewUrl = nodemailer.getTestMessageUrl(info);

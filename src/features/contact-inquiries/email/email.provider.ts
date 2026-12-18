@@ -1,3 +1,10 @@
+// Outgoing Email Attachment
+export interface OutgoingEmailAttachment {
+  filename: string;
+  content: Buffer;
+  contentType: string;
+}
+
 // Outgoing Email Message
 export interface OutgoingEmail {
   to: string;
@@ -5,6 +12,7 @@ export interface OutgoingEmail {
   subject: string;
   text: string;
   html: string;
+  attachments?: OutgoingEmailAttachment[];
 }
 
 // Email Sending Result

@@ -34,8 +34,9 @@ const emailWorkerInitialization = (async (): Promise<void> => {
 
     if (runtime) {
       runtime.worker.start();
+      runtime.quoteRequestWorker.start();
     } else {
-      console.log("Email Worker is disabled.");
+      console.log("Email Workers are disabled.");
     }
   } catch {
     // Keep the API available if email initialization fails.
@@ -78,7 +79,11 @@ function shutdown(signal: string): Promise<void> {
 
       // Stop Email Worker.
       if (emailWorkerRuntime) {
-        await emailWorkerRuntime.worker.stop();
+        // Stop both workers before closing the shared Email Provider.
+        await Promise.all([
+          emailWorkerRuntime.worker.stop(),
+          emailWorkerRuntime.quoteRequestWorker.stop(),
+        ]);
 
         emailWorkerRuntime.provider.close?.();
 

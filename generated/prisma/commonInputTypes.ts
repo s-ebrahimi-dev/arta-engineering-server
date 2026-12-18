@@ -409,6 +409,23 @@ export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
 }
 
+export type EnumQuoteRequestEmailTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.QuoteRequestEmailType | Prisma.EnumQuoteRequestEmailTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.QuoteRequestEmailType[] | Prisma.ListEnumQuoteRequestEmailTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.QuoteRequestEmailType[] | Prisma.ListEnumQuoteRequestEmailTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumQuoteRequestEmailTypeFilter<$PrismaModel> | $Enums.QuoteRequestEmailType
+}
+
+export type EnumQuoteRequestEmailTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.QuoteRequestEmailType | Prisma.EnumQuoteRequestEmailTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.QuoteRequestEmailType[] | Prisma.ListEnumQuoteRequestEmailTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.QuoteRequestEmailType[] | Prisma.ListEnumQuoteRequestEmailTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumQuoteRequestEmailTypeWithAggregatesFilter<$PrismaModel> | $Enums.QuoteRequestEmailType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumQuoteRequestEmailTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumQuoteRequestEmailTypeFilter<$PrismaModel>
+}
+
 export type NestedUuidFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
@@ -813,6 +830,23 @@ export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
   _min?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
   _max?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
+}
+
+export type NestedEnumQuoteRequestEmailTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.QuoteRequestEmailType | Prisma.EnumQuoteRequestEmailTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.QuoteRequestEmailType[] | Prisma.ListEnumQuoteRequestEmailTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.QuoteRequestEmailType[] | Prisma.ListEnumQuoteRequestEmailTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumQuoteRequestEmailTypeFilter<$PrismaModel> | $Enums.QuoteRequestEmailType
+}
+
+export type NestedEnumQuoteRequestEmailTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.QuoteRequestEmailType | Prisma.EnumQuoteRequestEmailTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.QuoteRequestEmailType[] | Prisma.ListEnumQuoteRequestEmailTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.QuoteRequestEmailType[] | Prisma.ListEnumQuoteRequestEmailTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumQuoteRequestEmailTypeWithAggregatesFilter<$PrismaModel> | $Enums.QuoteRequestEmailType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumQuoteRequestEmailTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumQuoteRequestEmailTypeFilter<$PrismaModel>
 }
 
 

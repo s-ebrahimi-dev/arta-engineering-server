@@ -25,6 +25,9 @@ const quoteRequestService = new QuoteRequestService(
   quoteRequestRepository,
   productRepository,
   quoteAttachmentStorage,
+  {
+    adminEmail: process.env.CONTACT_INQUIRY_ADMIN_EMAIL?.trim() ?? "",
+  },
 );
 
 // Controller

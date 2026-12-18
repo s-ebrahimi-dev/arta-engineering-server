@@ -55,8 +55,11 @@ export class InquiryEmailService {
       this.publicSiteUrl,
     );
 
-    actionUrl.searchParams.set("trackingCode", inquiry.trackingCode);
-    actionUrl.searchParams.set("token", token);
+    // Store admin action parameters in URL Fragment.
+    actionUrl.hash = new URLSearchParams({
+      trackingCode: inquiry.trackingCode,
+      token,
+    }).toString();
 
     return actionUrl.toString();
   }

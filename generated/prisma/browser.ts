@@ -47,3 +47,8 @@ export type ContactInquiryStatusEvent = Prisma.ContactInquiryStatusEventModel
  * 
  */
 export type EmailOutbox = Prisma.EmailOutboxModel
+/**
+ * Model QuoteRequestEmailOutbox
+ * 
+ */
+export type QuoteRequestEmailOutbox = Prisma.QuoteRequestEmailOutboxModel

@@ -16,5 +16,7 @@ export interface StoredQuoteAttachment {
 export interface QuoteAttachmentStorage {
   store(input: StoreQuoteAttachmentInput): Promise<StoredQuoteAttachment>;
 
+  read(storageKey: string): Promise<Buffer>;
+
   remove(storageKey: string): Promise<void>;
 }

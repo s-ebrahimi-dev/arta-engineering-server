@@ -7,6 +7,9 @@ const allowedMimeTypes = ["application/pdf"];
 export const uploadQuoteAttachment = multer({
   storage: multer.memoryStorage(),
 
+  // Decode uploaded filenames as UTF-8.
+  defParamCharset: "utf8",
+
   limits: {
     fileSize: MAX_FILE_SIZE,
     files: 1,

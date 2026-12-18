@@ -39,6 +39,14 @@ export const QuoteRequestStatus = {
 export type QuoteRequestStatus = (typeof QuoteRequestStatus)[keyof typeof QuoteRequestStatus]
 
 
+export const QuoteRequestEmailType = {
+  ADMIN_NOTIFICATION: 'ADMIN_NOTIFICATION',
+  CUSTOMER_CONFIRMATION: 'CUSTOMER_CONFIRMATION'
+} as const
+
+export type QuoteRequestEmailType = (typeof QuoteRequestEmailType)[keyof typeof QuoteRequestEmailType]
+
+
 export const RequestLocale = {
   FA: 'FA',
   EN: 'EN'

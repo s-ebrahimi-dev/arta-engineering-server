@@ -30,6 +30,13 @@ export class PrismaQuoteRequestRepository implements QuoteRequestRepository {
         attachments: {
           create: input.attachments,
         },
+
+        emailOutbox: {
+          create: input.emails.map((email) => ({
+            ...email,
+            status: "PENDING",
+          })),
+        },
       },
 
       select: {

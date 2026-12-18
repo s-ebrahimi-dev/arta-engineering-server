@@ -11,9 +11,12 @@ import { EtherealEmailProvider } from "./ethereal-email.provider.js";
 import { InquiryEmailService } from "./inquiry-email.service.js";
 
 import { EmailWorkerService } from "./email-worker.service.js";
+import { createQuoteRequestEmailWorker } from "../../quote-requests/email/quote-request-email-worker.factory.js";
 
+import type { QuoteRequestEmailWorkerService } from "../../quote-requests/email/quote-request-email-worker.service.js";
 export interface EmailWorkerRuntime {
   worker: EmailWorkerService;
+  quoteRequestWorker: QuoteRequestEmailWorkerService;
   provider: EmailProvider;
 }
 
@@ -96,9 +99,10 @@ export async function createEmailWorkerRuntime(): Promise<EmailWorkerRuntime | n
     provider,
     inquiryEmailService,
   );
-
+  const quoteRequestWorker = createQuoteRequestEmailWorker(provider);
   return {
     worker,
+    quoteRequestWorker,
     provider,
   };
 }
