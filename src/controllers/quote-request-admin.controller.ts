@@ -11,6 +11,23 @@ export class QuoteRequestAdminController {
     private readonly quoteRequestAdminService: QuoteRequestAdminService,
   ) {}
 
+  // GET /api/admin/quote-requests/stats
+  getStats = async (
+    _req: Request,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> => {
+    try {
+      const result = await this.quoteRequestAdminService.getStats();
+
+      res.status(200).json({
+        data: result,
+      });
+    } catch (error) {
+      next(error);
+    }
+  };
+
   // GET /api/admin/quote-requests
   getAll = async (
     req: Request,

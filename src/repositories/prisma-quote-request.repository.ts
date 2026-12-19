@@ -9,6 +9,8 @@ import type {
   QuoteRequestAdminDetail,
   UpdateQuoteRequestStatusInput,
   QuoteRequestAdminAttachment,
+  QuoteRequestAdminStats,
+  QuoteRequestStatus,
 } from "./quote-request.repository.js";
 
 export class PrismaQuoteRequestRepository implements QuoteRequestRepository {
@@ -178,7 +180,35 @@ export class PrismaQuoteRequestRepository implements QuoteRequestRepository {
       total,
     };
   }
+  // Get Quote Request Statistics for Admin Dashboard
+  async getAdminStats(): Promise<QuoteRequestAdminStats> {
+    const groupedCounts = await prisma.quoteRequest.groupBy({
+      by: ["status"],
+      _count: {
+        _all: true,
+      },
+    });
 
+    const counts: Record<QuoteRequestStatus, number> = {
+      NEW: 0,
+      UNDER_REVIEW: 0,
+      QUOTED: 0,
+      CLOSED: 0,
+    };
+
+    for (const group of groupedCounts) {
+      counts[group.status] = group._count._all;
+    }
+
+    return {
+      total: Object.values(counts).reduce((sum, count) => sum + count, 0),
+
+      new: counts.NEW,
+      underReview: counts.UNDER_REVIEW,
+      quoted: counts.QUOTED,
+      closed: counts.CLOSED,
+    };
+  }
   // Find Quote Request Details for Admin
   async findByIdForAdmin(id: string): Promise<QuoteRequestAdminDetail | null> {
     const record = await prisma.quoteRequest.findUnique({

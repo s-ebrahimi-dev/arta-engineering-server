@@ -41,6 +41,9 @@ const router = Router();
 
 // GET /api/admin/quote-requests
 router.get("/", adminAuthMiddleware, quoteRequestAdminController.getAll);
+
+// GET /api/admin/quote-requests/stats
+router.get("/stats", adminAuthMiddleware, quoteRequestAdminController.getStats);
 // GET /api/admin/quote-requests/:id/attachments/:attachmentId/download
 router.get(
   "/:id/attachments/:attachmentId/download",

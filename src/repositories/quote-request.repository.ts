@@ -122,6 +122,13 @@ export interface QuoteRequestAdminListResult {
   items: QuoteRequestAdminListItem[];
   total: number;
 }
+export interface QuoteRequestAdminStats {
+  total: number;
+  new: number;
+  underReview: number;
+  quoted: number;
+  closed: number;
+}
 export interface UpdateQuoteRequestStatusInput {
   id: string;
   expectedStatus: QuoteRequestStatus;
@@ -139,11 +146,13 @@ export interface QuoteRequestRepository {
   updateStatusForAdmin(
     input: UpdateQuoteRequestStatusInput,
   ): Promise<QuoteRequestRecord | null>;
-  
+
   findAttachmentForAdmin(
     quoteRequestId: string,
     attachmentId: string,
   ): Promise<QuoteRequestAdminAttachment | null>;
+
+  getAdminStats(): Promise<QuoteRequestAdminStats>;
 }
 export interface QuoteRequestAdminAttachment {
   id: string;

@@ -4,6 +4,7 @@ import type {
   QuoteRequestRepository,
   QuoteRequestStatus,
   QuoteRequestAdminDetail,
+  QuoteRequestAdminStats,
 } from "../repositories/quote-request.repository.js";
 import type { QuoteAttachmentStorage } from "../features/quote-attachments/quote-attachment.storage.js";
 const DEFAULT_PAGE = 1;
@@ -49,6 +50,11 @@ export class QuoteRequestAdminService {
     private readonly quoteRequestRepository: QuoteRequestRepository,
     private readonly quoteAttachmentStorage: QuoteAttachmentStorage,
   ) {}
+
+  // Get Quote Request Statistics for Admin Dashboard
+  async getStats(): Promise<QuoteRequestAdminStats> {
+    return this.quoteRequestRepository.getAdminStats();
+  }
 
   // Get Quote Request List
   async findMany(query: QuoteRequestAdminListQuery) {
