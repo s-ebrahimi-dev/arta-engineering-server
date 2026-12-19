@@ -26,6 +26,7 @@ const corsOptions: CorsOptions = {
   methods: ["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
 
   allowedHeaders: ["Content-Type", "Authorization"],
+  exposedHeaders: ["Content-Disposition"],
 };
 
 app.use(cors(corsOptions));
