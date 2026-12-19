@@ -39,6 +39,14 @@ export const QuoteRequestStatus = {
 export type QuoteRequestStatus = (typeof QuoteRequestStatus)[keyof typeof QuoteRequestStatus]
 
 
+export const QuoteRequestStatusChangeSource = {
+  SYSTEM: 'SYSTEM',
+  ADMIN_DASHBOARD: 'ADMIN_DASHBOARD'
+} as const
+
+export type QuoteRequestStatusChangeSource = (typeof QuoteRequestStatusChangeSource)[keyof typeof QuoteRequestStatusChangeSource]
+
+
 export const QuoteRequestEmailType = {
   ADMIN_NOTIFICATION: 'ADMIN_NOTIFICATION',
   CUSTOMER_CONFIRMATION: 'CUSTOMER_CONFIRMATION'

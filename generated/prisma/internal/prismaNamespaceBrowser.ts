@@ -57,7 +57,10 @@ export const ModelName = {
   ContactInquiry: 'ContactInquiry',
   ContactInquiryStatusEvent: 'ContactInquiryStatusEvent',
   EmailOutbox: 'EmailOutbox',
-  QuoteRequestEmailOutbox: 'QuoteRequestEmailOutbox'
+  QuoteRequestEmailOutbox: 'QuoteRequestEmailOutbox',
+  AdminUser: 'AdminUser',
+  AdminSession: 'AdminSession',
+  QuoteRequestStatusEvent: 'QuoteRequestStatusEvent'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -196,6 +199,42 @@ export const QuoteRequestEmailOutboxScalarFieldEnum = {
 } as const
 
 export type QuoteRequestEmailOutboxScalarFieldEnum = (typeof QuoteRequestEmailOutboxScalarFieldEnum)[keyof typeof QuoteRequestEmailOutboxScalarFieldEnum]
+
+
+export const AdminUserScalarFieldEnum = {
+  id: 'id',
+  email: 'email',
+  passwordHash: 'passwordHash',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AdminUserScalarFieldEnum = (typeof AdminUserScalarFieldEnum)[keyof typeof AdminUserScalarFieldEnum]
+
+
+export const AdminSessionScalarFieldEnum = {
+  id: 'id',
+  adminUserId: 'adminUserId',
+  tokenHash: 'tokenHash',
+  expiresAt: 'expiresAt',
+  revokedAt: 'revokedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type AdminSessionScalarFieldEnum = (typeof AdminSessionScalarFieldEnum)[keyof typeof AdminSessionScalarFieldEnum]
+
+
+export const QuoteRequestStatusEventScalarFieldEnum = {
+  id: 'id',
+  quoteRequestId: 'quoteRequestId',
+  fromStatus: 'fromStatus',
+  toStatus: 'toStatus',
+  source: 'source',
+  adminUserId: 'adminUserId',
+  createdAt: 'createdAt'
+} as const
+
+export type QuoteRequestStatusEventScalarFieldEnum = (typeof QuoteRequestStatusEventScalarFieldEnum)[keyof typeof QuoteRequestStatusEventScalarFieldEnum]
 
 
 export const SortOrder = {

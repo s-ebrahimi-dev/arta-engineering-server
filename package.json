@@ -8,7 +8,8 @@
     "dev": "tsx watch src/server.ts",
     "typecheck": "tsc --noEmit",
     "build": "tsc",
-    "start": "node dist/src/server.js"
+    "start": "node dist/src/server.js",
+    "admin:create": "tsx src/scripts/create-admin.ts"
   },
   "keywords": [],
   "type": "module",

@@ -1,0 +1,134 @@
+import { AppError } from "../utils/app-error.js";
+
+import type {
+  QuoteRequestRepository,
+  QuoteRequestStatus,
+  QuoteRequestAdminDetail,
+} from "../repositories/quote-request.repository.js";
+
+const DEFAULT_PAGE = 1;
+const DEFAULT_PAGE_SIZE = 20;
+const MAX_PAGE_SIZE = 100;
+const MAX_SEARCH_LENGTH = 100;
+
+const UUID_PATTERN =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+export interface QuoteRequestAdminListQuery {
+  status?: QuoteRequestStatus;
+  search?: string;
+  page?: number;
+  pageSize?: number;
+}
+
+type QuoteRequestAdminDetailResponse = Omit<
+  QuoteRequestAdminDetail,
+  "attachments"
+> & {
+  attachments: Array<
+    Omit<QuoteRequestAdminDetail["attachments"][number], "fileSize"> & {
+      fileSize: string;
+    }
+  >;
+};
+
+export class QuoteRequestAdminService {
+  constructor(
+    private readonly quoteRequestRepository: QuoteRequestRepository,
+  ) {}
+
+  // Get Quote Request List
+  async findMany(query: QuoteRequestAdminListQuery) {
+    const page = query.page ?? DEFAULT_PAGE;
+    const pageSize = query.pageSize ?? DEFAULT_PAGE_SIZE;
+
+    if (!Number.isSafeInteger(page) || page < 1) {
+      throw new AppError(
+        400,
+        "INVALID_PAGE",
+        "Page must be a positive integer.",
+      );
+    }
+
+    if (
+      !Number.isSafeInteger(pageSize) ||
+      pageSize < 1 ||
+      pageSize > MAX_PAGE_SIZE
+    ) {
+      throw new AppError(
+        400,
+        "INVALID_PAGE_SIZE",
+        `Page size must be between 1 and ${MAX_PAGE_SIZE}.`,
+      );
+    }
+
+    const search = query.search?.trim();
+
+    if (search && search.length > MAX_SEARCH_LENGTH) {
+      throw new AppError(
+        400,
+        "SEARCH_TOO_LONG",
+        `Search must not exceed ${MAX_SEARCH_LENGTH} characters.`,
+      );
+    }
+
+    const skip = (page - 1) * pageSize;
+
+    if (!Number.isSafeInteger(skip)) {
+      throw new AppError(
+        400,
+        "INVALID_PAGINATION",
+        "The requested pagination values are too large.",
+      );
+    }
+
+    const result = await this.quoteRequestRepository.findManyForAdmin({
+      ...(query.status ? { status: query.status } : {}),
+      ...(search ? { search } : {}),
+      skip,
+      take: pageSize,
+    });
+
+    return {
+      items: result.items,
+
+      pagination: {
+        page,
+        pageSize,
+        total: result.total,
+        totalPages: Math.ceil(result.total / pageSize),
+      },
+    };
+  }
+
+  // Get Quote Request Details
+  async findById(id: string): Promise<QuoteRequestAdminDetailResponse> {
+    if (!UUID_PATTERN.test(id)) {
+      throw new AppError(
+        400,
+        "INVALID_QUOTE_REQUEST_ID",
+        "The quote request ID is invalid.",
+      );
+    }
+
+    const request = await this.quoteRequestRepository.findByIdForAdmin(id);
+
+    if (!request) {
+      throw new AppError(
+        404,
+        "QUOTE_REQUEST_NOT_FOUND",
+        "The requested quote request was not found.",
+      );
+    }
+
+    // Convert BigInt values before returning JSON-compatible data.
+    return {
+      ...request,
+
+      attachments: request.attachments.map((attachment) => ({
+        ...attachment,
+        fileSize: attachment.fileSize.toString(),
+      })),
+    };
+  }
+}

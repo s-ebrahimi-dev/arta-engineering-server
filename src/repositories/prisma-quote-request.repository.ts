@@ -3,9 +3,15 @@ import { prisma } from "../config/database.js";
 import type {
   CreateQuoteRequestRecord,
   QuoteRequestRepository,
+  QuoteRequestAdminListInput,
+  QuoteRequestAdminListItem,
+  QuoteRequestAdminListResult,
+  QuoteRequestAdminDetail,
+  UpdateQuoteRequestStatusInput
 } from "./quote-request.repository.js";
 
 export class PrismaQuoteRequestRepository implements QuoteRequestRepository {
+  // Create Quote Request
   async create(input: CreateQuoteRequestRecord) {
     return prisma.quoteRequest.create({
       data: {
@@ -37,6 +43,14 @@ export class PrismaQuoteRequestRepository implements QuoteRequestRepository {
             status: "PENDING",
           })),
         },
+
+        statusHistory: {
+          create: {
+            fromStatus: null,
+            toStatus: "NEW",
+            source: "SYSTEM",
+          },
+        },
       },
 
       select: {
@@ -46,5 +60,234 @@ export class PrismaQuoteRequestRepository implements QuoteRequestRepository {
         createdAt: true,
       },
     });
+  }
+
+  // Find Quote Requests for Admin
+  async findManyForAdmin(
+    input: QuoteRequestAdminListInput,
+  ): Promise<QuoteRequestAdminListResult> {
+    const search = input.search?.trim();
+
+    const where = {
+      ...(input.status ? { status: input.status } : {}),
+
+      ...(search
+        ? {
+            OR: [
+              {
+                referenceCode: {
+                  contains: search,
+                  mode: "insensitive" as const,
+                },
+              },
+              {
+                firstName: {
+                  contains: search,
+                  mode: "insensitive" as const,
+                },
+              },
+              {
+                lastName: {
+                  contains: search,
+                  mode: "insensitive" as const,
+                },
+              },
+              {
+                email: {
+                  contains: search,
+                  mode: "insensitive" as const,
+                },
+              },
+              {
+                companyName: {
+                  contains: search,
+                  mode: "insensitive" as const,
+                },
+              },
+            ],
+          }
+        : {}),
+    };
+
+    const [records, total] = await prisma.$transaction([
+      prisma.quoteRequest.findMany({
+        where,
+
+        skip: input.skip,
+        take: input.take,
+
+        orderBy: {
+          createdAt: "desc",
+        },
+
+        select: {
+          id: true,
+          referenceCode: true,
+          status: true,
+
+          firstName: true,
+          lastName: true,
+          email: true,
+          companyName: true,
+
+          quantity: true,
+          requestType: true,
+          locale: true,
+
+          createdAt: true,
+          updatedAt: true,
+
+          product: {
+            select: {
+              slug: true,
+              category: true,
+            },
+          },
+        },
+      }),
+
+      prisma.quoteRequest.count({
+        where,
+      }),
+    ]);
+
+    const items: QuoteRequestAdminListItem[] = records.map((record) => ({
+      id: record.id,
+      referenceCode: record.referenceCode,
+      status: record.status,
+
+      firstName: record.firstName,
+      lastName: record.lastName,
+      email: record.email,
+      companyName: record.companyName,
+
+      productSlug: record.product.slug,
+      productCategory: record.product.category,
+
+      quantity: record.quantity,
+      requestType: record.requestType,
+      locale: record.locale,
+
+      createdAt: record.createdAt,
+      updatedAt: record.updatedAt,
+    }));
+
+    return {
+      items,
+      total,
+    };
+  }
+
+  // Find Quote Request Details for Admin
+  async findByIdForAdmin(id: string): Promise<QuoteRequestAdminDetail | null> {
+    const record = await prisma.quoteRequest.findUnique({
+      where: {
+        id,
+      },
+
+      select: {
+        id: true,
+        referenceCode: true,
+        status: true,
+
+        firstName: true,
+        lastName: true,
+        email: true,
+        phone: true,
+        companyName: true,
+        country: true,
+        jobTitle: true,
+
+        quantity: true,
+        requestType: true,
+        technicalRequirements: true,
+        locale: true,
+
+        createdAt: true,
+        updatedAt: true,
+
+        product: {
+          select: {
+            slug: true,
+            category: true,
+          },
+        },
+
+        attachments: {
+          orderBy: {
+            createdAt: "asc",
+          },
+
+          select: {
+            id: true,
+            originalFilename: true,
+            storageKey: true,
+            mimeType: true,
+            fileSize: true,
+            createdAt: true,
+          },
+        },
+
+        statusHistory: {
+          orderBy: {
+            createdAt: "asc",
+          },
+
+          select: {
+            id: true,
+            fromStatus: true,
+            toStatus: true,
+            source: true,
+            createdAt: true,
+
+            adminUser: {
+              select: {
+                email: true,
+              },
+            },
+          },
+        },
+      },
+    });
+
+    if (!record) {
+      return null;
+    }
+
+    return {
+      id: record.id,
+      referenceCode: record.referenceCode,
+      status: record.status,
+
+      firstName: record.firstName,
+      lastName: record.lastName,
+      email: record.email,
+      phone: record.phone,
+      companyName: record.companyName,
+      country: record.country,
+      jobTitle: record.jobTitle,
+
+      productSlug: record.product.slug,
+      productCategory: record.product.category,
+
+      quantity: record.quantity,
+      requestType: record.requestType,
+      technicalRequirements: record.technicalRequirements,
+      locale: record.locale,
+
+      createdAt: record.createdAt,
+      updatedAt: record.updatedAt,
+
+      attachments: record.attachments,
+
+      statusHistory: record.statusHistory.map((event) => ({
+        id: event.id,
+        fromStatus: event.fromStatus,
+        toStatus: event.toStatus,
+        source: event.source,
+        createdAt: event.createdAt,
+        adminEmail: event.adminUser?.email ?? null,
+      })),
+    };
   }
 }

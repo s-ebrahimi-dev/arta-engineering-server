@@ -31,6 +31,11 @@ enum QuoteRequestStatus {
   CLOSED
 }
 
+enum QuoteRequestStatusChangeSource {
+  SYSTEM
+  ADMIN_DASHBOARD
+}
+
 enum QuoteRequestEmailType {
   ADMIN_NOTIFICATION
   CUSTOMER_CONFIRMATION
@@ -108,9 +113,10 @@ model QuoteRequest {
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
 
-  product     Product                   @relation(fields: [productId], references: [id], onDelete: Restrict)
-  attachments QuoteRequestAttachment[]
-  emailOutbox QuoteRequestEmailOutbox[]
+  product       Product                   @relation(fields: [productId], references: [id], onDelete: Restrict)
+  attachments   QuoteRequestAttachment[]
+  emailOutbox   QuoteRequestEmailOutbox[]
+  statusHistory QuoteRequestStatusEvent[]
 
   @@index([productId])
   @@index([status, createdAt])
@@ -240,4 +246,58 @@ model QuoteRequestEmailOutbox {
   @@index([quoteRequestId, type, createdAt])
   @@index([status, nextAttemptAt])
   @@map("quote_request_email_outbox")
+}
+
+model AdminUser {
+  id           String @id @default(uuid()) @db.Uuid
+  email        String @unique @db.VarChar(254)
+  passwordHash String @map("password_hash") @db.VarChar(255)
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  sessions                 AdminSession[]
+  quoteRequestStatusEvents QuoteRequestStatusEvent[]
+
+  @@map("admin_users")
+}
+
+model AdminSession {
+  id          String @id @default(uuid()) @db.Uuid
+  adminUserId String @map("admin_user_id") @db.Uuid
+
+  tokenHash String @unique @map("token_hash") @db.Char(64)
+
+  expiresAt DateTime  @map("expires_at") @db.Timestamptz(3)
+  revokedAt DateTime? @map("revoked_at") @db.Timestamptz(3)
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  adminUser AdminUser @relation(fields: [adminUserId], references: [id], onDelete: Cascade)
+
+  @@index([adminUserId, expiresAt])
+  @@index([expiresAt])
+  @@map("admin_sessions")
+}
+
+model QuoteRequestStatusEvent {
+  id             String @id @default(uuid()) @db.Uuid
+  quoteRequestId String @map("quote_request_id") @db.Uuid
+
+  fromStatus QuoteRequestStatus? @map("from_status")
+  toStatus   QuoteRequestStatus  @map("to_status")
+
+  source QuoteRequestStatusChangeSource
+
+  adminUserId String? @map("admin_user_id") @db.Uuid
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  quoteRequest QuoteRequest @relation(fields: [quoteRequestId], references: [id], onDelete: Cascade)
+
+  adminUser AdminUser? @relation(fields: [adminUserId], references: [id], onDelete: SetNull)
+
+  @@index([quoteRequestId, createdAt])
+  @@index([adminUserId, createdAt])
+  @@map("quote_request_status_events")
 }

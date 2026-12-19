@@ -426,6 +426,67 @@ export type EnumQuoteRequestEmailTypeWithAggregatesFilter<$PrismaModel = never> 
   _max?: Prisma.NestedEnumQuoteRequestEmailTypeFilter<$PrismaModel>
 }
 
+export type EnumQuoteRequestStatusNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.QuoteRequestStatus | Prisma.EnumQuoteRequestStatusFieldRefInput<$PrismaModel> | null
+  in?: $Enums.QuoteRequestStatus[] | Prisma.ListEnumQuoteRequestStatusFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.QuoteRequestStatus[] | Prisma.ListEnumQuoteRequestStatusFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumQuoteRequestStatusNullableFilter<$PrismaModel> | $Enums.QuoteRequestStatus | null
+}
+
+export type EnumQuoteRequestStatusChangeSourceFilter<$PrismaModel = never> = {
+  equals?: $Enums.QuoteRequestStatusChangeSource | Prisma.EnumQuoteRequestStatusChangeSourceFieldRefInput<$PrismaModel>
+  in?: $Enums.QuoteRequestStatusChangeSource[] | Prisma.ListEnumQuoteRequestStatusChangeSourceFieldRefInput<$PrismaModel>
+  notIn?: $Enums.QuoteRequestStatusChangeSource[] | Prisma.ListEnumQuoteRequestStatusChangeSourceFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumQuoteRequestStatusChangeSourceFilter<$PrismaModel> | $Enums.QuoteRequestStatusChangeSource
+}
+
+export type UuidNullableFilter<$PrismaModel = never> = {
+  equals?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
+  in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
+  notIn?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
+  lt?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  lte?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  gt?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  gte?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  mode?: Prisma.QueryMode
+  not?: Prisma.NestedUuidNullableFilter<$PrismaModel> | string | null
+}
+
+export type EnumQuoteRequestStatusNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.QuoteRequestStatus | Prisma.EnumQuoteRequestStatusFieldRefInput<$PrismaModel> | null
+  in?: $Enums.QuoteRequestStatus[] | Prisma.ListEnumQuoteRequestStatusFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.QuoteRequestStatus[] | Prisma.ListEnumQuoteRequestStatusFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumQuoteRequestStatusNullableWithAggregatesFilter<$PrismaModel> | $Enums.QuoteRequestStatus | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumQuoteRequestStatusNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumQuoteRequestStatusNullableFilter<$PrismaModel>
+}
+
+export type EnumQuoteRequestStatusChangeSourceWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.QuoteRequestStatusChangeSource | Prisma.EnumQuoteRequestStatusChangeSourceFieldRefInput<$PrismaModel>
+  in?: $Enums.QuoteRequestStatusChangeSource[] | Prisma.ListEnumQuoteRequestStatusChangeSourceFieldRefInput<$PrismaModel>
+  notIn?: $Enums.QuoteRequestStatusChangeSource[] | Prisma.ListEnumQuoteRequestStatusChangeSourceFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumQuoteRequestStatusChangeSourceWithAggregatesFilter<$PrismaModel> | $Enums.QuoteRequestStatusChangeSource
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumQuoteRequestStatusChangeSourceFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumQuoteRequestStatusChangeSourceFilter<$PrismaModel>
+}
+
+export type UuidNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
+  in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
+  notIn?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
+  lt?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  lte?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  gt?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  gte?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  mode?: Prisma.QueryMode
+  not?: Prisma.NestedUuidNullableWithAggregatesFilter<$PrismaModel> | string | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedStringNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedStringNullableFilter<$PrismaModel>
+}
+
 export type NestedUuidFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
@@ -847,6 +908,65 @@ export type NestedEnumQuoteRequestEmailTypeWithAggregatesFilter<$PrismaModel = n
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumQuoteRequestEmailTypeFilter<$PrismaModel>
   _max?: Prisma.NestedEnumQuoteRequestEmailTypeFilter<$PrismaModel>
+}
+
+export type NestedEnumQuoteRequestStatusNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.QuoteRequestStatus | Prisma.EnumQuoteRequestStatusFieldRefInput<$PrismaModel> | null
+  in?: $Enums.QuoteRequestStatus[] | Prisma.ListEnumQuoteRequestStatusFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.QuoteRequestStatus[] | Prisma.ListEnumQuoteRequestStatusFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumQuoteRequestStatusNullableFilter<$PrismaModel> | $Enums.QuoteRequestStatus | null
+}
+
+export type NestedEnumQuoteRequestStatusChangeSourceFilter<$PrismaModel = never> = {
+  equals?: $Enums.QuoteRequestStatusChangeSource | Prisma.EnumQuoteRequestStatusChangeSourceFieldRefInput<$PrismaModel>
+  in?: $Enums.QuoteRequestStatusChangeSource[] | Prisma.ListEnumQuoteRequestStatusChangeSourceFieldRefInput<$PrismaModel>
+  notIn?: $Enums.QuoteRequestStatusChangeSource[] | Prisma.ListEnumQuoteRequestStatusChangeSourceFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumQuoteRequestStatusChangeSourceFilter<$PrismaModel> | $Enums.QuoteRequestStatusChangeSource
+}
+
+export type NestedUuidNullableFilter<$PrismaModel = never> = {
+  equals?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
+  in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
+  notIn?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
+  lt?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  lte?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  gt?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  gte?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedUuidNullableFilter<$PrismaModel> | string | null
+}
+
+export type NestedEnumQuoteRequestStatusNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.QuoteRequestStatus | Prisma.EnumQuoteRequestStatusFieldRefInput<$PrismaModel> | null
+  in?: $Enums.QuoteRequestStatus[] | Prisma.ListEnumQuoteRequestStatusFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.QuoteRequestStatus[] | Prisma.ListEnumQuoteRequestStatusFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumQuoteRequestStatusNullableWithAggregatesFilter<$PrismaModel> | $Enums.QuoteRequestStatus | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumQuoteRequestStatusNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumQuoteRequestStatusNullableFilter<$PrismaModel>
+}
+
+export type NestedEnumQuoteRequestStatusChangeSourceWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.QuoteRequestStatusChangeSource | Prisma.EnumQuoteRequestStatusChangeSourceFieldRefInput<$PrismaModel>
+  in?: $Enums.QuoteRequestStatusChangeSource[] | Prisma.ListEnumQuoteRequestStatusChangeSourceFieldRefInput<$PrismaModel>
+  notIn?: $Enums.QuoteRequestStatusChangeSource[] | Prisma.ListEnumQuoteRequestStatusChangeSourceFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumQuoteRequestStatusChangeSourceWithAggregatesFilter<$PrismaModel> | $Enums.QuoteRequestStatusChangeSource
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumQuoteRequestStatusChangeSourceFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumQuoteRequestStatusChangeSourceFilter<$PrismaModel>
+}
+
+export type NestedUuidNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
+  in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
+  notIn?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
+  lt?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  lte?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  gt?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  gte?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedUuidNullableWithAggregatesFilter<$PrismaModel> | string | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedStringNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedStringNullableFilter<$PrismaModel>
 }
 
 

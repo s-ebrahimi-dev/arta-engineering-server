@@ -52,3 +52,18 @@ export type EmailOutbox = Prisma.EmailOutboxModel
  * 
  */
 export type QuoteRequestEmailOutbox = Prisma.QuoteRequestEmailOutboxModel
+/**
+ * Model AdminUser
+ * 
+ */
+export type AdminUser = Prisma.AdminUserModel
+/**
+ * Model AdminSession
+ * 
+ */
+export type AdminSession = Prisma.AdminSessionModel
+/**
+ * Model QuoteRequestStatusEvent
+ * 
+ */
+export type QuoteRequestStatusEvent = Prisma.QuoteRequestStatusEventModel
