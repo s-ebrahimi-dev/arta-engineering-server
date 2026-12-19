@@ -73,6 +73,7 @@ enum EmailOutboxStatus {
 enum ContactInquiryStatusChangeSource {
   SYSTEM
   ADMIN_EMAIL_LINK
+  ADMIN_DASHBOARD
 }
 
 model Product {
@@ -182,11 +183,15 @@ model ContactInquiryStatusEvent {
 
   source ContactInquiryStatusChangeSource @default(SYSTEM)
 
+  adminUserId String? @map("admin_user_id") @db.Uuid
+
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
 
   contactInquiry ContactInquiry @relation(fields: [contactInquiryId], references: [id], onDelete: Cascade)
+  adminUser      AdminUser?     @relation(fields: [adminUserId], references: [id], onDelete: SetNull)
 
   @@index([contactInquiryId, createdAt])
+  @@index([adminUserId, createdAt])
   @@map("contact_inquiry_status_events")
 }
 
@@ -258,6 +263,7 @@ model AdminUser {
 
   sessions                 AdminSession[]
   quoteRequestStatusEvents QuoteRequestStatusEvent[]
+  contactInquiryStatusEvents ContactInquiryStatusEvent[]
 
   @@map("admin_users")
 }
