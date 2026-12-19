@@ -35,3 +35,12 @@ export function validateQuoteRequestAdminListQuery(
 
   return value as QuoteRequestAdminListQuery;
 }
+export const updateQuoteRequestStatusSchema = Joi.object({
+  toStatus: Joi.string()
+    .valid("NEW", "UNDER_REVIEW", "QUOTED", "CLOSED")
+    .required(),
+}).required();
+
+export interface UpdateQuoteRequestStatusBody {
+  toStatus: "NEW" | "UNDER_REVIEW" | "QUOTED" | "CLOSED";
+}

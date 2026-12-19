@@ -7,7 +7,8 @@ import type {
   QuoteRequestAdminListItem,
   QuoteRequestAdminListResult,
   QuoteRequestAdminDetail,
-  UpdateQuoteRequestStatusInput
+  UpdateQuoteRequestStatusInput,
+  QuoteRequestAdminAttachment,
 } from "./quote-request.repository.js";
 
 export class PrismaQuoteRequestRepository implements QuoteRequestRepository {
@@ -289,5 +290,72 @@ export class PrismaQuoteRequestRepository implements QuoteRequestRepository {
         adminEmail: event.adminUser?.email ?? null,
       })),
     };
+  }
+
+  // Update Quote Request Status for Admin
+  async updateStatusForAdmin(input: UpdateQuoteRequestStatusInput) {
+    return prisma.$transaction(async (transaction) => {
+      // Update only if the status has not changed since it was read.
+      const result = await transaction.quoteRequest.updateMany({
+        where: {
+          id: input.id,
+          status: input.expectedStatus,
+        },
+
+        data: {
+          status: input.toStatus,
+        },
+      });
+
+      // Prevent concurrent updates from creating incorrect history.
+      if (result.count !== 1) {
+        return null;
+      }
+
+      // Record the status change.
+      await transaction.quoteRequestStatusEvent.create({
+        data: {
+          quoteRequestId: input.id,
+          fromStatus: input.expectedStatus,
+          toStatus: input.toStatus,
+          source: "ADMIN_DASHBOARD",
+          adminUserId: input.adminUserId,
+        },
+      });
+
+      // Return updated request.
+      return transaction.quoteRequest.findUnique({
+        where: {
+          id: input.id,
+        },
+
+        select: {
+          id: true,
+          referenceCode: true,
+          status: true,
+          createdAt: true,
+        },
+      });
+    });
+  }
+  // Find Attachment for Admin
+  async findAttachmentForAdmin(
+    quoteRequestId: string,
+    attachmentId: string,
+  ): Promise<QuoteRequestAdminAttachment | null> {
+    return prisma.quoteRequestAttachment.findFirst({
+      where: {
+        id: attachmentId,
+        quoteRequestId,
+      },
+
+      select: {
+        id: true,
+        originalFilename: true,
+        storageKey: true,
+        mimeType: true,
+        fileSize: true,
+      },
+    });
   }
 }

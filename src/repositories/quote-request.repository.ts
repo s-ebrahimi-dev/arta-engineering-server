@@ -137,6 +137,18 @@ export interface QuoteRequestRepository {
 
   findByIdForAdmin(id: string): Promise<QuoteRequestAdminDetail | null>;
   updateStatusForAdmin(
-  input: UpdateQuoteRequestStatusInput,
-): Promise<QuoteRequestRecord | null>;
+    input: UpdateQuoteRequestStatusInput,
+  ): Promise<QuoteRequestRecord | null>;
+  
+  findAttachmentForAdmin(
+    quoteRequestId: string,
+    attachmentId: string,
+  ): Promise<QuoteRequestAdminAttachment | null>;
+}
+export interface QuoteRequestAdminAttachment {
+  id: string;
+  originalFilename: string;
+  storageKey: string;
+  mimeType: string;
+  fileSize: bigint;
 }
