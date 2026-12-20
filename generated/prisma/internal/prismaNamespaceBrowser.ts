@@ -155,6 +155,7 @@ export const ContactInquiryStatusEventScalarFieldEnum = {
   fromStatus: 'fromStatus',
   toStatus: 'toStatus',
   source: 'source',
+  adminUserId: 'adminUserId',
   createdAt: 'createdAt'
 } as const
 

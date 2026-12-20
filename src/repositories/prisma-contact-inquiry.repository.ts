@@ -2,9 +2,17 @@ import { prisma } from "../config/database.js";
 
 import type {
   ContactInquiryAdminActionRecord,
+  ContactInquiryAdminDetail,
+  ContactInquiryAdminListInput,
+  ContactInquiryAdminListItem,
+  ContactInquiryAdminListResult,
+  ContactInquiryAdminStats,
+  ContactInquiryAdminStatusUpdateRecord,
+  ContactInquiryStatus,
   ContactInquiryTrackingRecord,
   CreateContactInquiryRecord,
   CreateContactInquiryRepositoryResult,
+  UpdateContactInquiryStatusForAdminInput,
   UpdateContactInquiryStatusFromAdminActionInput,
   UpdateContactInquiryStatusFromAdminActionResult,
 } from "../features/contact-inquiries/types.js";
@@ -234,6 +242,266 @@ export class PrismaContactInquiryRepository implements ContactInquiryRepository 
       }
 
       return "updated";
+    });
+  }
+  // Find Contact Inquiries for Admin
+  async findManyForAdmin(
+    input: ContactInquiryAdminListInput,
+  ): Promise<ContactInquiryAdminListResult> {
+    const search = input.search?.trim();
+
+    const where = {
+      ...(input.status ? { status: input.status } : {}),
+
+      ...(search
+        ? {
+            OR: [
+              {
+                trackingCode: {
+                  contains: search,
+                  mode: "insensitive" as const,
+                },
+              },
+              {
+                fullName: {
+                  contains: search,
+                  mode: "insensitive" as const,
+                },
+              },
+              {
+                email: {
+                  contains: search,
+                  mode: "insensitive" as const,
+                },
+              },
+              {
+                companyName: {
+                  contains: search,
+                  mode: "insensitive" as const,
+                },
+              },
+              {
+                subject: {
+                  contains: search,
+                  mode: "insensitive" as const,
+                },
+              },
+            ],
+          }
+        : {}),
+    };
+
+    const [records, total] = await prisma.$transaction([
+      prisma.contactInquiry.findMany({
+        where,
+
+        skip: input.skip,
+        take: input.take,
+
+        orderBy: {
+          createdAt: "desc",
+        },
+
+        select: {
+          id: true,
+          trackingCode: true,
+          status: true,
+
+          fullName: true,
+          email: true,
+          companyName: true,
+          subject: true,
+
+          locale: true,
+
+          createdAt: true,
+          updatedAt: true,
+        },
+      }),
+
+      prisma.contactInquiry.count({
+        where,
+      }),
+    ]);
+
+    const items: ContactInquiryAdminListItem[] = records.map((record) => ({
+      id: record.id,
+      trackingCode: record.trackingCode,
+      status: record.status,
+
+      fullName: record.fullName,
+      email: record.email,
+      companyName: record.companyName,
+
+      subject: record.subject,
+      locale: record.locale,
+
+      createdAt: record.createdAt,
+      updatedAt: record.updatedAt,
+    }));
+
+    return {
+      items,
+      total,
+    };
+  }
+  // Find Contact Inquiry Details for Admin
+  async findByIdForAdmin(
+    id: string,
+  ): Promise<ContactInquiryAdminDetail | null> {
+    const record = await prisma.contactInquiry.findUnique({
+      where: {
+        id,
+      },
+
+      select: {
+        id: true,
+        trackingCode: true,
+        status: true,
+
+        fullName: true,
+        email: true,
+        companyName: true,
+
+        subject: true,
+        message: true,
+
+        locale: true,
+
+        createdAt: true,
+        updatedAt: true,
+
+        statusHistory: {
+          orderBy: {
+            createdAt: "asc",
+          },
+
+          select: {
+            id: true,
+            fromStatus: true,
+            toStatus: true,
+            source: true,
+            createdAt: true,
+
+            adminUser: {
+              select: {
+                email: true,
+              },
+            },
+          },
+        },
+      },
+    });
+
+    if (!record) {
+      return null;
+    }
+
+    return {
+      id: record.id,
+      trackingCode: record.trackingCode,
+      status: record.status,
+
+      fullName: record.fullName,
+      email: record.email,
+      companyName: record.companyName,
+
+      subject: record.subject,
+      message: record.message,
+
+      locale: record.locale,
+
+      createdAt: record.createdAt,
+      updatedAt: record.updatedAt,
+
+      statusHistory: record.statusHistory.map((event) => ({
+        id: event.id,
+        fromStatus: event.fromStatus,
+        toStatus: event.toStatus,
+        source: event.source,
+        createdAt: event.createdAt,
+        adminEmail: event.adminUser?.email ?? null,
+      })),
+    };
+  }
+  // Get Contact Inquiry Statistics for Admin Dashboard
+  async getAdminStats(): Promise<ContactInquiryAdminStats> {
+    const groupedCounts = await prisma.contactInquiry.groupBy({
+      by: ["status"],
+
+      _count: {
+        _all: true,
+      },
+    });
+
+    const counts: Record<ContactInquiryStatus, number> = {
+      RECEIVED: 0,
+      UNDER_REVIEW: 0,
+      REPLIED: 0,
+      CLOSED: 0,
+    };
+
+    for (const group of groupedCounts) {
+      counts[group.status] = group._count._all;
+    }
+
+    return {
+      total: Object.values(counts).reduce((sum, count) => sum + count, 0),
+
+      received: counts.RECEIVED,
+      underReview: counts.UNDER_REVIEW,
+      replied: counts.REPLIED,
+      closed: counts.CLOSED,
+    };
+  }
+    // Update Contact Inquiry Status for Admin
+  async updateStatusForAdmin(
+    input: UpdateContactInquiryStatusForAdminInput,
+  ): Promise<ContactInquiryAdminStatusUpdateRecord | null> {
+    return prisma.$transaction(async (transaction) => {
+      // Update only if the status has not changed since it was read.
+      const result = await transaction.contactInquiry.updateMany({
+        where: {
+          id: input.id,
+          status: input.expectedStatus,
+        },
+
+        data: {
+          status: input.toStatus,
+          adminActionNonce: input.newAdminActionNonce,
+          adminActionExpiresAt: input.newAdminActionExpiresAt,
+        },
+      });
+
+      // Prevent concurrent updates from creating incorrect history.
+      if (result.count !== 1) {
+        return null;
+      }
+
+      // Record the status change.
+      await transaction.contactInquiryStatusEvent.create({
+        data: {
+          contactInquiryId: input.id,
+          fromStatus: input.expectedStatus,
+          toStatus: input.toStatus,
+          source: "ADMIN_DASHBOARD",
+          adminUserId: input.adminUserId,
+        },
+      });
+
+      // Return updated inquiry.
+      return transaction.contactInquiry.findUnique({
+        where: {
+          id: input.id,
+        },
+
+        select: {
+          id: true,
+          trackingCode: true,
+          status: true,
+          updatedAt: true,
+        },
+      });
     });
   }
 }

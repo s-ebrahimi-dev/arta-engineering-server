@@ -184,6 +184,7 @@ export type AdminUserWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"AdminUser"> | Date | string
   sessions?: Prisma.AdminSessionListRelationFilter
   quoteRequestStatusEvents?: Prisma.QuoteRequestStatusEventListRelationFilter
+  contactInquiryStatusEvents?: Prisma.ContactInquiryStatusEventListRelationFilter
 }
 
 export type AdminUserOrderByWithRelationInput = {
@@ -194,6 +195,7 @@ export type AdminUserOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   sessions?: Prisma.AdminSessionOrderByRelationAggregateInput
   quoteRequestStatusEvents?: Prisma.QuoteRequestStatusEventOrderByRelationAggregateInput
+  contactInquiryStatusEvents?: Prisma.ContactInquiryStatusEventOrderByRelationAggregateInput
 }
 
 export type AdminUserWhereUniqueInput = Prisma.AtLeast<{
@@ -207,6 +209,7 @@ export type AdminUserWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"AdminUser"> | Date | string
   sessions?: Prisma.AdminSessionListRelationFilter
   quoteRequestStatusEvents?: Prisma.QuoteRequestStatusEventListRelationFilter
+  contactInquiryStatusEvents?: Prisma.ContactInquiryStatusEventListRelationFilter
 }, "id" | "email">
 
 export type AdminUserOrderByWithAggregationInput = {
@@ -239,6 +242,7 @@ export type AdminUserCreateInput = {
   updatedAt?: Date | string
   sessions?: Prisma.AdminSessionCreateNestedManyWithoutAdminUserInput
   quoteRequestStatusEvents?: Prisma.QuoteRequestStatusEventCreateNestedManyWithoutAdminUserInput
+  contactInquiryStatusEvents?: Prisma.ContactInquiryStatusEventCreateNestedManyWithoutAdminUserInput
 }
 
 export type AdminUserUncheckedCreateInput = {
@@ -249,6 +253,7 @@ export type AdminUserUncheckedCreateInput = {
   updatedAt?: Date | string
   sessions?: Prisma.AdminSessionUncheckedCreateNestedManyWithoutAdminUserInput
   quoteRequestStatusEvents?: Prisma.QuoteRequestStatusEventUncheckedCreateNestedManyWithoutAdminUserInput
+  contactInquiryStatusEvents?: Prisma.ContactInquiryStatusEventUncheckedCreateNestedManyWithoutAdminUserInput
 }
 
 export type AdminUserUpdateInput = {
@@ -259,6 +264,7 @@ export type AdminUserUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.AdminSessionUpdateManyWithoutAdminUserNestedInput
   quoteRequestStatusEvents?: Prisma.QuoteRequestStatusEventUpdateManyWithoutAdminUserNestedInput
+  contactInquiryStatusEvents?: Prisma.ContactInquiryStatusEventUpdateManyWithoutAdminUserNestedInput
 }
 
 export type AdminUserUncheckedUpdateInput = {
@@ -269,6 +275,7 @@ export type AdminUserUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.AdminSessionUncheckedUpdateManyWithoutAdminUserNestedInput
   quoteRequestStatusEvents?: Prisma.QuoteRequestStatusEventUncheckedUpdateManyWithoutAdminUserNestedInput
+  contactInquiryStatusEvents?: Prisma.ContactInquiryStatusEventUncheckedUpdateManyWithoutAdminUserNestedInput
 }
 
 export type AdminUserCreateManyInput = {
@@ -293,6 +300,11 @@ export type AdminUserUncheckedUpdateManyInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AdminUserNullableScalarRelationFilter = {
+  is?: Prisma.AdminUserWhereInput | null
+  isNot?: Prisma.AdminUserWhereInput | null
 }
 
 export type AdminUserCountOrderByAggregateInput = {
@@ -324,9 +336,20 @@ export type AdminUserScalarRelationFilter = {
   isNot?: Prisma.AdminUserWhereInput
 }
 
-export type AdminUserNullableScalarRelationFilter = {
-  is?: Prisma.AdminUserWhereInput | null
-  isNot?: Prisma.AdminUserWhereInput | null
+export type AdminUserCreateNestedOneWithoutContactInquiryStatusEventsInput = {
+  create?: Prisma.XOR<Prisma.AdminUserCreateWithoutContactInquiryStatusEventsInput, Prisma.AdminUserUncheckedCreateWithoutContactInquiryStatusEventsInput>
+  connectOrCreate?: Prisma.AdminUserCreateOrConnectWithoutContactInquiryStatusEventsInput
+  connect?: Prisma.AdminUserWhereUniqueInput
+}
+
+export type AdminUserUpdateOneWithoutContactInquiryStatusEventsNestedInput = {
+  create?: Prisma.XOR<Prisma.AdminUserCreateWithoutContactInquiryStatusEventsInput, Prisma.AdminUserUncheckedCreateWithoutContactInquiryStatusEventsInput>
+  connectOrCreate?: Prisma.AdminUserCreateOrConnectWithoutContactInquiryStatusEventsInput
+  upsert?: Prisma.AdminUserUpsertWithoutContactInquiryStatusEventsInput
+  disconnect?: Prisma.AdminUserWhereInput | boolean
+  delete?: Prisma.AdminUserWhereInput | boolean
+  connect?: Prisma.AdminUserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AdminUserUpdateToOneWithWhereWithoutContactInquiryStatusEventsInput, Prisma.AdminUserUpdateWithoutContactInquiryStatusEventsInput>, Prisma.AdminUserUncheckedUpdateWithoutContactInquiryStatusEventsInput>
 }
 
 export type AdminUserCreateNestedOneWithoutSessionsInput = {
@@ -359,6 +382,62 @@ export type AdminUserUpdateOneWithoutQuoteRequestStatusEventsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.AdminUserUpdateToOneWithWhereWithoutQuoteRequestStatusEventsInput, Prisma.AdminUserUpdateWithoutQuoteRequestStatusEventsInput>, Prisma.AdminUserUncheckedUpdateWithoutQuoteRequestStatusEventsInput>
 }
 
+export type AdminUserCreateWithoutContactInquiryStatusEventsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.AdminSessionCreateNestedManyWithoutAdminUserInput
+  quoteRequestStatusEvents?: Prisma.QuoteRequestStatusEventCreateNestedManyWithoutAdminUserInput
+}
+
+export type AdminUserUncheckedCreateWithoutContactInquiryStatusEventsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.AdminSessionUncheckedCreateNestedManyWithoutAdminUserInput
+  quoteRequestStatusEvents?: Prisma.QuoteRequestStatusEventUncheckedCreateNestedManyWithoutAdminUserInput
+}
+
+export type AdminUserCreateOrConnectWithoutContactInquiryStatusEventsInput = {
+  where: Prisma.AdminUserWhereUniqueInput
+  create: Prisma.XOR<Prisma.AdminUserCreateWithoutContactInquiryStatusEventsInput, Prisma.AdminUserUncheckedCreateWithoutContactInquiryStatusEventsInput>
+}
+
+export type AdminUserUpsertWithoutContactInquiryStatusEventsInput = {
+  update: Prisma.XOR<Prisma.AdminUserUpdateWithoutContactInquiryStatusEventsInput, Prisma.AdminUserUncheckedUpdateWithoutContactInquiryStatusEventsInput>
+  create: Prisma.XOR<Prisma.AdminUserCreateWithoutContactInquiryStatusEventsInput, Prisma.AdminUserUncheckedCreateWithoutContactInquiryStatusEventsInput>
+  where?: Prisma.AdminUserWhereInput
+}
+
+export type AdminUserUpdateToOneWithWhereWithoutContactInquiryStatusEventsInput = {
+  where?: Prisma.AdminUserWhereInput
+  data: Prisma.XOR<Prisma.AdminUserUpdateWithoutContactInquiryStatusEventsInput, Prisma.AdminUserUncheckedUpdateWithoutContactInquiryStatusEventsInput>
+}
+
+export type AdminUserUpdateWithoutContactInquiryStatusEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.AdminSessionUpdateManyWithoutAdminUserNestedInput
+  quoteRequestStatusEvents?: Prisma.QuoteRequestStatusEventUpdateManyWithoutAdminUserNestedInput
+}
+
+export type AdminUserUncheckedUpdateWithoutContactInquiryStatusEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.AdminSessionUncheckedUpdateManyWithoutAdminUserNestedInput
+  quoteRequestStatusEvents?: Prisma.QuoteRequestStatusEventUncheckedUpdateManyWithoutAdminUserNestedInput
+}
+
 export type AdminUserCreateWithoutSessionsInput = {
   id?: string
   email: string
@@ -366,6 +445,7 @@ export type AdminUserCreateWithoutSessionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   quoteRequestStatusEvents?: Prisma.QuoteRequestStatusEventCreateNestedManyWithoutAdminUserInput
+  contactInquiryStatusEvents?: Prisma.ContactInquiryStatusEventCreateNestedManyWithoutAdminUserInput
 }
 
 export type AdminUserUncheckedCreateWithoutSessionsInput = {
@@ -375,6 +455,7 @@ export type AdminUserUncheckedCreateWithoutSessionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   quoteRequestStatusEvents?: Prisma.QuoteRequestStatusEventUncheckedCreateNestedManyWithoutAdminUserInput
+  contactInquiryStatusEvents?: Prisma.ContactInquiryStatusEventUncheckedCreateNestedManyWithoutAdminUserInput
 }
 
 export type AdminUserCreateOrConnectWithoutSessionsInput = {
@@ -400,6 +481,7 @@ export type AdminUserUpdateWithoutSessionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   quoteRequestStatusEvents?: Prisma.QuoteRequestStatusEventUpdateManyWithoutAdminUserNestedInput
+  contactInquiryStatusEvents?: Prisma.ContactInquiryStatusEventUpdateManyWithoutAdminUserNestedInput
 }
 
 export type AdminUserUncheckedUpdateWithoutSessionsInput = {
@@ -409,6 +491,7 @@ export type AdminUserUncheckedUpdateWithoutSessionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   quoteRequestStatusEvents?: Prisma.QuoteRequestStatusEventUncheckedUpdateManyWithoutAdminUserNestedInput
+  contactInquiryStatusEvents?: Prisma.ContactInquiryStatusEventUncheckedUpdateManyWithoutAdminUserNestedInput
 }
 
 export type AdminUserCreateWithoutQuoteRequestStatusEventsInput = {
@@ -418,6 +501,7 @@ export type AdminUserCreateWithoutQuoteRequestStatusEventsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.AdminSessionCreateNestedManyWithoutAdminUserInput
+  contactInquiryStatusEvents?: Prisma.ContactInquiryStatusEventCreateNestedManyWithoutAdminUserInput
 }
 
 export type AdminUserUncheckedCreateWithoutQuoteRequestStatusEventsInput = {
@@ -427,6 +511,7 @@ export type AdminUserUncheckedCreateWithoutQuoteRequestStatusEventsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.AdminSessionUncheckedCreateNestedManyWithoutAdminUserInput
+  contactInquiryStatusEvents?: Prisma.ContactInquiryStatusEventUncheckedCreateNestedManyWithoutAdminUserInput
 }
 
 export type AdminUserCreateOrConnectWithoutQuoteRequestStatusEventsInput = {
@@ -452,6 +537,7 @@ export type AdminUserUpdateWithoutQuoteRequestStatusEventsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.AdminSessionUpdateManyWithoutAdminUserNestedInput
+  contactInquiryStatusEvents?: Prisma.ContactInquiryStatusEventUpdateManyWithoutAdminUserNestedInput
 }
 
 export type AdminUserUncheckedUpdateWithoutQuoteRequestStatusEventsInput = {
@@ -461,6 +547,7 @@ export type AdminUserUncheckedUpdateWithoutQuoteRequestStatusEventsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.AdminSessionUncheckedUpdateManyWithoutAdminUserNestedInput
+  contactInquiryStatusEvents?: Prisma.ContactInquiryStatusEventUncheckedUpdateManyWithoutAdminUserNestedInput
 }
 
 
@@ -471,11 +558,13 @@ export type AdminUserUncheckedUpdateWithoutQuoteRequestStatusEventsInput = {
 export type AdminUserCountOutputType = {
   sessions: number
   quoteRequestStatusEvents: number
+  contactInquiryStatusEvents: number
 }
 
 export type AdminUserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   sessions?: boolean | AdminUserCountOutputTypeCountSessionsArgs
   quoteRequestStatusEvents?: boolean | AdminUserCountOutputTypeCountQuoteRequestStatusEventsArgs
+  contactInquiryStatusEvents?: boolean | AdminUserCountOutputTypeCountContactInquiryStatusEventsArgs
 }
 
 /**
@@ -502,6 +591,13 @@ export type AdminUserCountOutputTypeCountQuoteRequestStatusEventsArgs<ExtArgs ex
   where?: Prisma.QuoteRequestStatusEventWhereInput
 }
 
+/**
+ * AdminUserCountOutputType without action
+ */
+export type AdminUserCountOutputTypeCountContactInquiryStatusEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ContactInquiryStatusEventWhereInput
+}
+
 
 export type AdminUserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -511,6 +607,7 @@ export type AdminUserSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   updatedAt?: boolean
   sessions?: boolean | Prisma.AdminUser$sessionsArgs<ExtArgs>
   quoteRequestStatusEvents?: boolean | Prisma.AdminUser$quoteRequestStatusEventsArgs<ExtArgs>
+  contactInquiryStatusEvents?: boolean | Prisma.AdminUser$contactInquiryStatusEventsArgs<ExtArgs>
   _count?: boolean | Prisma.AdminUserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["adminUser"]>
 
@@ -542,6 +639,7 @@ export type AdminUserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs 
 export type AdminUserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   sessions?: boolean | Prisma.AdminUser$sessionsArgs<ExtArgs>
   quoteRequestStatusEvents?: boolean | Prisma.AdminUser$quoteRequestStatusEventsArgs<ExtArgs>
+  contactInquiryStatusEvents?: boolean | Prisma.AdminUser$contactInquiryStatusEventsArgs<ExtArgs>
   _count?: boolean | Prisma.AdminUserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type AdminUserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -552,6 +650,7 @@ export type $AdminUserPayload<ExtArgs extends runtime.Types.Extensions.InternalA
   objects: {
     sessions: Prisma.$AdminSessionPayload<ExtArgs>[]
     quoteRequestStatusEvents: Prisma.$QuoteRequestStatusEventPayload<ExtArgs>[]
+    contactInquiryStatusEvents: Prisma.$ContactInquiryStatusEventPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -955,6 +1054,7 @@ export interface Prisma__AdminUserClient<T, Null = never, ExtArgs extends runtim
   readonly [Symbol.toStringTag]: "PrismaPromise"
   sessions<T extends Prisma.AdminUser$sessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AdminUser$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AdminSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   quoteRequestStatusEvents<T extends Prisma.AdminUser$quoteRequestStatusEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AdminUser$quoteRequestStatusEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$QuoteRequestStatusEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  contactInquiryStatusEvents<T extends Prisma.AdminUser$contactInquiryStatusEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AdminUser$contactInquiryStatusEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ContactInquiryStatusEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1427,6 +1527,30 @@ export type AdminUser$quoteRequestStatusEventsArgs<ExtArgs extends runtime.Types
   take?: number
   skip?: number
   distinct?: Prisma.QuoteRequestStatusEventScalarFieldEnum | Prisma.QuoteRequestStatusEventScalarFieldEnum[]
+}
+
+/**
+ * AdminUser.contactInquiryStatusEvents
+ */
+export type AdminUser$contactInquiryStatusEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ContactInquiryStatusEvent
+   */
+  select?: Prisma.ContactInquiryStatusEventSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ContactInquiryStatusEvent
+   */
+  omit?: Prisma.ContactInquiryStatusEventOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ContactInquiryStatusEventInclude<ExtArgs> | null
+  where?: Prisma.ContactInquiryStatusEventWhereInput
+  orderBy?: Prisma.ContactInquiryStatusEventOrderByWithRelationInput | Prisma.ContactInquiryStatusEventOrderByWithRelationInput[]
+  cursor?: Prisma.ContactInquiryStatusEventWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ContactInquiryStatusEventScalarFieldEnum | Prisma.ContactInquiryStatusEventScalarFieldEnum[]
 }
 
 /**

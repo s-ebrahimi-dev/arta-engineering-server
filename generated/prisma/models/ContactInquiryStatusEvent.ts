@@ -30,6 +30,7 @@ export type ContactInquiryStatusEventMinAggregateOutputType = {
   fromStatus: $Enums.ContactInquiryStatus | null
   toStatus: $Enums.ContactInquiryStatus | null
   source: $Enums.ContactInquiryStatusChangeSource | null
+  adminUserId: string | null
   createdAt: Date | null
 }
 
@@ -39,6 +40,7 @@ export type ContactInquiryStatusEventMaxAggregateOutputType = {
   fromStatus: $Enums.ContactInquiryStatus | null
   toStatus: $Enums.ContactInquiryStatus | null
   source: $Enums.ContactInquiryStatusChangeSource | null
+  adminUserId: string | null
   createdAt: Date | null
 }
 
@@ -48,6 +50,7 @@ export type ContactInquiryStatusEventCountAggregateOutputType = {
   fromStatus: number
   toStatus: number
   source: number
+  adminUserId: number
   createdAt: number
   _all: number
 }
@@ -59,6 +62,7 @@ export type ContactInquiryStatusEventMinAggregateInputType = {
   fromStatus?: true
   toStatus?: true
   source?: true
+  adminUserId?: true
   createdAt?: true
 }
 
@@ -68,6 +72,7 @@ export type ContactInquiryStatusEventMaxAggregateInputType = {
   fromStatus?: true
   toStatus?: true
   source?: true
+  adminUserId?: true
   createdAt?: true
 }
 
@@ -77,6 +82,7 @@ export type ContactInquiryStatusEventCountAggregateInputType = {
   fromStatus?: true
   toStatus?: true
   source?: true
+  adminUserId?: true
   createdAt?: true
   _all?: true
 }
@@ -159,6 +165,7 @@ export type ContactInquiryStatusEventGroupByOutputType = {
   fromStatus: $Enums.ContactInquiryStatus | null
   toStatus: $Enums.ContactInquiryStatus
   source: $Enums.ContactInquiryStatusChangeSource
+  adminUserId: string | null
   createdAt: Date
   _count: ContactInquiryStatusEventCountAggregateOutputType | null
   _min: ContactInquiryStatusEventMinAggregateOutputType | null
@@ -189,8 +196,10 @@ export type ContactInquiryStatusEventWhereInput = {
   fromStatus?: Prisma.EnumContactInquiryStatusNullableFilter<"ContactInquiryStatusEvent"> | $Enums.ContactInquiryStatus | null
   toStatus?: Prisma.EnumContactInquiryStatusFilter<"ContactInquiryStatusEvent"> | $Enums.ContactInquiryStatus
   source?: Prisma.EnumContactInquiryStatusChangeSourceFilter<"ContactInquiryStatusEvent"> | $Enums.ContactInquiryStatusChangeSource
+  adminUserId?: Prisma.UuidNullableFilter<"ContactInquiryStatusEvent"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ContactInquiryStatusEvent"> | Date | string
   contactInquiry?: Prisma.XOR<Prisma.ContactInquiryScalarRelationFilter, Prisma.ContactInquiryWhereInput>
+  adminUser?: Prisma.XOR<Prisma.AdminUserNullableScalarRelationFilter, Prisma.AdminUserWhereInput> | null
 }
 
 export type ContactInquiryStatusEventOrderByWithRelationInput = {
@@ -199,8 +208,10 @@ export type ContactInquiryStatusEventOrderByWithRelationInput = {
   fromStatus?: Prisma.SortOrderInput | Prisma.SortOrder
   toStatus?: Prisma.SortOrder
   source?: Prisma.SortOrder
+  adminUserId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   contactInquiry?: Prisma.ContactInquiryOrderByWithRelationInput
+  adminUser?: Prisma.AdminUserOrderByWithRelationInput
 }
 
 export type ContactInquiryStatusEventWhereUniqueInput = Prisma.AtLeast<{
@@ -212,8 +223,10 @@ export type ContactInquiryStatusEventWhereUniqueInput = Prisma.AtLeast<{
   fromStatus?: Prisma.EnumContactInquiryStatusNullableFilter<"ContactInquiryStatusEvent"> | $Enums.ContactInquiryStatus | null
   toStatus?: Prisma.EnumContactInquiryStatusFilter<"ContactInquiryStatusEvent"> | $Enums.ContactInquiryStatus
   source?: Prisma.EnumContactInquiryStatusChangeSourceFilter<"ContactInquiryStatusEvent"> | $Enums.ContactInquiryStatusChangeSource
+  adminUserId?: Prisma.UuidNullableFilter<"ContactInquiryStatusEvent"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ContactInquiryStatusEvent"> | Date | string
   contactInquiry?: Prisma.XOR<Prisma.ContactInquiryScalarRelationFilter, Prisma.ContactInquiryWhereInput>
+  adminUser?: Prisma.XOR<Prisma.AdminUserNullableScalarRelationFilter, Prisma.AdminUserWhereInput> | null
 }, "id">
 
 export type ContactInquiryStatusEventOrderByWithAggregationInput = {
@@ -222,6 +235,7 @@ export type ContactInquiryStatusEventOrderByWithAggregationInput = {
   fromStatus?: Prisma.SortOrderInput | Prisma.SortOrder
   toStatus?: Prisma.SortOrder
   source?: Prisma.SortOrder
+  adminUserId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.ContactInquiryStatusEventCountOrderByAggregateInput
   _max?: Prisma.ContactInquiryStatusEventMaxOrderByAggregateInput
@@ -237,6 +251,7 @@ export type ContactInquiryStatusEventScalarWhereWithAggregatesInput = {
   fromStatus?: Prisma.EnumContactInquiryStatusNullableWithAggregatesFilter<"ContactInquiryStatusEvent"> | $Enums.ContactInquiryStatus | null
   toStatus?: Prisma.EnumContactInquiryStatusWithAggregatesFilter<"ContactInquiryStatusEvent"> | $Enums.ContactInquiryStatus
   source?: Prisma.EnumContactInquiryStatusChangeSourceWithAggregatesFilter<"ContactInquiryStatusEvent"> | $Enums.ContactInquiryStatusChangeSource
+  adminUserId?: Prisma.UuidNullableWithAggregatesFilter<"ContactInquiryStatusEvent"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"ContactInquiryStatusEvent"> | Date | string
 }
 
@@ -247,6 +262,7 @@ export type ContactInquiryStatusEventCreateInput = {
   source?: $Enums.ContactInquiryStatusChangeSource
   createdAt?: Date | string
   contactInquiry: Prisma.ContactInquiryCreateNestedOneWithoutStatusHistoryInput
+  adminUser?: Prisma.AdminUserCreateNestedOneWithoutContactInquiryStatusEventsInput
 }
 
 export type ContactInquiryStatusEventUncheckedCreateInput = {
@@ -255,6 +271,7 @@ export type ContactInquiryStatusEventUncheckedCreateInput = {
   fromStatus?: $Enums.ContactInquiryStatus | null
   toStatus: $Enums.ContactInquiryStatus
   source?: $Enums.ContactInquiryStatusChangeSource
+  adminUserId?: string | null
   createdAt?: Date | string
 }
 
@@ -265,6 +282,7 @@ export type ContactInquiryStatusEventUpdateInput = {
   source?: Prisma.EnumContactInquiryStatusChangeSourceFieldUpdateOperationsInput | $Enums.ContactInquiryStatusChangeSource
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   contactInquiry?: Prisma.ContactInquiryUpdateOneRequiredWithoutStatusHistoryNestedInput
+  adminUser?: Prisma.AdminUserUpdateOneWithoutContactInquiryStatusEventsNestedInput
 }
 
 export type ContactInquiryStatusEventUncheckedUpdateInput = {
@@ -273,6 +291,7 @@ export type ContactInquiryStatusEventUncheckedUpdateInput = {
   fromStatus?: Prisma.NullableEnumContactInquiryStatusFieldUpdateOperationsInput | $Enums.ContactInquiryStatus | null
   toStatus?: Prisma.EnumContactInquiryStatusFieldUpdateOperationsInput | $Enums.ContactInquiryStatus
   source?: Prisma.EnumContactInquiryStatusChangeSourceFieldUpdateOperationsInput | $Enums.ContactInquiryStatusChangeSource
+  adminUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -282,6 +301,7 @@ export type ContactInquiryStatusEventCreateManyInput = {
   fromStatus?: $Enums.ContactInquiryStatus | null
   toStatus: $Enums.ContactInquiryStatus
   source?: $Enums.ContactInquiryStatusChangeSource
+  adminUserId?: string | null
   createdAt?: Date | string
 }
 
@@ -299,6 +319,7 @@ export type ContactInquiryStatusEventUncheckedUpdateManyInput = {
   fromStatus?: Prisma.NullableEnumContactInquiryStatusFieldUpdateOperationsInput | $Enums.ContactInquiryStatus | null
   toStatus?: Prisma.EnumContactInquiryStatusFieldUpdateOperationsInput | $Enums.ContactInquiryStatus
   source?: Prisma.EnumContactInquiryStatusChangeSourceFieldUpdateOperationsInput | $Enums.ContactInquiryStatusChangeSource
+  adminUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -318,6 +339,7 @@ export type ContactInquiryStatusEventCountOrderByAggregateInput = {
   fromStatus?: Prisma.SortOrder
   toStatus?: Prisma.SortOrder
   source?: Prisma.SortOrder
+  adminUserId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -327,6 +349,7 @@ export type ContactInquiryStatusEventMaxOrderByAggregateInput = {
   fromStatus?: Prisma.SortOrder
   toStatus?: Prisma.SortOrder
   source?: Prisma.SortOrder
+  adminUserId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -336,6 +359,7 @@ export type ContactInquiryStatusEventMinOrderByAggregateInput = {
   fromStatus?: Prisma.SortOrder
   toStatus?: Prisma.SortOrder
   source?: Prisma.SortOrder
+  adminUserId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -389,12 +413,55 @@ export type EnumContactInquiryStatusChangeSourceFieldUpdateOperationsInput = {
   set?: $Enums.ContactInquiryStatusChangeSource
 }
 
+export type ContactInquiryStatusEventCreateNestedManyWithoutAdminUserInput = {
+  create?: Prisma.XOR<Prisma.ContactInquiryStatusEventCreateWithoutAdminUserInput, Prisma.ContactInquiryStatusEventUncheckedCreateWithoutAdminUserInput> | Prisma.ContactInquiryStatusEventCreateWithoutAdminUserInput[] | Prisma.ContactInquiryStatusEventUncheckedCreateWithoutAdminUserInput[]
+  connectOrCreate?: Prisma.ContactInquiryStatusEventCreateOrConnectWithoutAdminUserInput | Prisma.ContactInquiryStatusEventCreateOrConnectWithoutAdminUserInput[]
+  createMany?: Prisma.ContactInquiryStatusEventCreateManyAdminUserInputEnvelope
+  connect?: Prisma.ContactInquiryStatusEventWhereUniqueInput | Prisma.ContactInquiryStatusEventWhereUniqueInput[]
+}
+
+export type ContactInquiryStatusEventUncheckedCreateNestedManyWithoutAdminUserInput = {
+  create?: Prisma.XOR<Prisma.ContactInquiryStatusEventCreateWithoutAdminUserInput, Prisma.ContactInquiryStatusEventUncheckedCreateWithoutAdminUserInput> | Prisma.ContactInquiryStatusEventCreateWithoutAdminUserInput[] | Prisma.ContactInquiryStatusEventUncheckedCreateWithoutAdminUserInput[]
+  connectOrCreate?: Prisma.ContactInquiryStatusEventCreateOrConnectWithoutAdminUserInput | Prisma.ContactInquiryStatusEventCreateOrConnectWithoutAdminUserInput[]
+  createMany?: Prisma.ContactInquiryStatusEventCreateManyAdminUserInputEnvelope
+  connect?: Prisma.ContactInquiryStatusEventWhereUniqueInput | Prisma.ContactInquiryStatusEventWhereUniqueInput[]
+}
+
+export type ContactInquiryStatusEventUpdateManyWithoutAdminUserNestedInput = {
+  create?: Prisma.XOR<Prisma.ContactInquiryStatusEventCreateWithoutAdminUserInput, Prisma.ContactInquiryStatusEventUncheckedCreateWithoutAdminUserInput> | Prisma.ContactInquiryStatusEventCreateWithoutAdminUserInput[] | Prisma.ContactInquiryStatusEventUncheckedCreateWithoutAdminUserInput[]
+  connectOrCreate?: Prisma.ContactInquiryStatusEventCreateOrConnectWithoutAdminUserInput | Prisma.ContactInquiryStatusEventCreateOrConnectWithoutAdminUserInput[]
+  upsert?: Prisma.ContactInquiryStatusEventUpsertWithWhereUniqueWithoutAdminUserInput | Prisma.ContactInquiryStatusEventUpsertWithWhereUniqueWithoutAdminUserInput[]
+  createMany?: Prisma.ContactInquiryStatusEventCreateManyAdminUserInputEnvelope
+  set?: Prisma.ContactInquiryStatusEventWhereUniqueInput | Prisma.ContactInquiryStatusEventWhereUniqueInput[]
+  disconnect?: Prisma.ContactInquiryStatusEventWhereUniqueInput | Prisma.ContactInquiryStatusEventWhereUniqueInput[]
+  delete?: Prisma.ContactInquiryStatusEventWhereUniqueInput | Prisma.ContactInquiryStatusEventWhereUniqueInput[]
+  connect?: Prisma.ContactInquiryStatusEventWhereUniqueInput | Prisma.ContactInquiryStatusEventWhereUniqueInput[]
+  update?: Prisma.ContactInquiryStatusEventUpdateWithWhereUniqueWithoutAdminUserInput | Prisma.ContactInquiryStatusEventUpdateWithWhereUniqueWithoutAdminUserInput[]
+  updateMany?: Prisma.ContactInquiryStatusEventUpdateManyWithWhereWithoutAdminUserInput | Prisma.ContactInquiryStatusEventUpdateManyWithWhereWithoutAdminUserInput[]
+  deleteMany?: Prisma.ContactInquiryStatusEventScalarWhereInput | Prisma.ContactInquiryStatusEventScalarWhereInput[]
+}
+
+export type ContactInquiryStatusEventUncheckedUpdateManyWithoutAdminUserNestedInput = {
+  create?: Prisma.XOR<Prisma.ContactInquiryStatusEventCreateWithoutAdminUserInput, Prisma.ContactInquiryStatusEventUncheckedCreateWithoutAdminUserInput> | Prisma.ContactInquiryStatusEventCreateWithoutAdminUserInput[] | Prisma.ContactInquiryStatusEventUncheckedCreateWithoutAdminUserInput[]
+  connectOrCreate?: Prisma.ContactInquiryStatusEventCreateOrConnectWithoutAdminUserInput | Prisma.ContactInquiryStatusEventCreateOrConnectWithoutAdminUserInput[]
+  upsert?: Prisma.ContactInquiryStatusEventUpsertWithWhereUniqueWithoutAdminUserInput | Prisma.ContactInquiryStatusEventUpsertWithWhereUniqueWithoutAdminUserInput[]
+  createMany?: Prisma.ContactInquiryStatusEventCreateManyAdminUserInputEnvelope
+  set?: Prisma.ContactInquiryStatusEventWhereUniqueInput | Prisma.ContactInquiryStatusEventWhereUniqueInput[]
+  disconnect?: Prisma.ContactInquiryStatusEventWhereUniqueInput | Prisma.ContactInquiryStatusEventWhereUniqueInput[]
+  delete?: Prisma.ContactInquiryStatusEventWhereUniqueInput | Prisma.ContactInquiryStatusEventWhereUniqueInput[]
+  connect?: Prisma.ContactInquiryStatusEventWhereUniqueInput | Prisma.ContactInquiryStatusEventWhereUniqueInput[]
+  update?: Prisma.ContactInquiryStatusEventUpdateWithWhereUniqueWithoutAdminUserInput | Prisma.ContactInquiryStatusEventUpdateWithWhereUniqueWithoutAdminUserInput[]
+  updateMany?: Prisma.ContactInquiryStatusEventUpdateManyWithWhereWithoutAdminUserInput | Prisma.ContactInquiryStatusEventUpdateManyWithWhereWithoutAdminUserInput[]
+  deleteMany?: Prisma.ContactInquiryStatusEventScalarWhereInput | Prisma.ContactInquiryStatusEventScalarWhereInput[]
+}
+
 export type ContactInquiryStatusEventCreateWithoutContactInquiryInput = {
   id?: string
   fromStatus?: $Enums.ContactInquiryStatus | null
   toStatus: $Enums.ContactInquiryStatus
   source?: $Enums.ContactInquiryStatusChangeSource
   createdAt?: Date | string
+  adminUser?: Prisma.AdminUserCreateNestedOneWithoutContactInquiryStatusEventsInput
 }
 
 export type ContactInquiryStatusEventUncheckedCreateWithoutContactInquiryInput = {
@@ -402,6 +469,7 @@ export type ContactInquiryStatusEventUncheckedCreateWithoutContactInquiryInput =
   fromStatus?: $Enums.ContactInquiryStatus | null
   toStatus: $Enums.ContactInquiryStatus
   source?: $Enums.ContactInquiryStatusChangeSource
+  adminUserId?: string | null
   createdAt?: Date | string
 }
 
@@ -440,7 +508,52 @@ export type ContactInquiryStatusEventScalarWhereInput = {
   fromStatus?: Prisma.EnumContactInquiryStatusNullableFilter<"ContactInquiryStatusEvent"> | $Enums.ContactInquiryStatus | null
   toStatus?: Prisma.EnumContactInquiryStatusFilter<"ContactInquiryStatusEvent"> | $Enums.ContactInquiryStatus
   source?: Prisma.EnumContactInquiryStatusChangeSourceFilter<"ContactInquiryStatusEvent"> | $Enums.ContactInquiryStatusChangeSource
+  adminUserId?: Prisma.UuidNullableFilter<"ContactInquiryStatusEvent"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ContactInquiryStatusEvent"> | Date | string
+}
+
+export type ContactInquiryStatusEventCreateWithoutAdminUserInput = {
+  id?: string
+  fromStatus?: $Enums.ContactInquiryStatus | null
+  toStatus: $Enums.ContactInquiryStatus
+  source?: $Enums.ContactInquiryStatusChangeSource
+  createdAt?: Date | string
+  contactInquiry: Prisma.ContactInquiryCreateNestedOneWithoutStatusHistoryInput
+}
+
+export type ContactInquiryStatusEventUncheckedCreateWithoutAdminUserInput = {
+  id?: string
+  contactInquiryId: string
+  fromStatus?: $Enums.ContactInquiryStatus | null
+  toStatus: $Enums.ContactInquiryStatus
+  source?: $Enums.ContactInquiryStatusChangeSource
+  createdAt?: Date | string
+}
+
+export type ContactInquiryStatusEventCreateOrConnectWithoutAdminUserInput = {
+  where: Prisma.ContactInquiryStatusEventWhereUniqueInput
+  create: Prisma.XOR<Prisma.ContactInquiryStatusEventCreateWithoutAdminUserInput, Prisma.ContactInquiryStatusEventUncheckedCreateWithoutAdminUserInput>
+}
+
+export type ContactInquiryStatusEventCreateManyAdminUserInputEnvelope = {
+  data: Prisma.ContactInquiryStatusEventCreateManyAdminUserInput | Prisma.ContactInquiryStatusEventCreateManyAdminUserInput[]
+  skipDuplicates?: boolean
+}
+
+export type ContactInquiryStatusEventUpsertWithWhereUniqueWithoutAdminUserInput = {
+  where: Prisma.ContactInquiryStatusEventWhereUniqueInput
+  update: Prisma.XOR<Prisma.ContactInquiryStatusEventUpdateWithoutAdminUserInput, Prisma.ContactInquiryStatusEventUncheckedUpdateWithoutAdminUserInput>
+  create: Prisma.XOR<Prisma.ContactInquiryStatusEventCreateWithoutAdminUserInput, Prisma.ContactInquiryStatusEventUncheckedCreateWithoutAdminUserInput>
+}
+
+export type ContactInquiryStatusEventUpdateWithWhereUniqueWithoutAdminUserInput = {
+  where: Prisma.ContactInquiryStatusEventWhereUniqueInput
+  data: Prisma.XOR<Prisma.ContactInquiryStatusEventUpdateWithoutAdminUserInput, Prisma.ContactInquiryStatusEventUncheckedUpdateWithoutAdminUserInput>
+}
+
+export type ContactInquiryStatusEventUpdateManyWithWhereWithoutAdminUserInput = {
+  where: Prisma.ContactInquiryStatusEventScalarWhereInput
+  data: Prisma.XOR<Prisma.ContactInquiryStatusEventUpdateManyMutationInput, Prisma.ContactInquiryStatusEventUncheckedUpdateManyWithoutAdminUserInput>
 }
 
 export type ContactInquiryStatusEventCreateManyContactInquiryInput = {
@@ -448,6 +561,7 @@ export type ContactInquiryStatusEventCreateManyContactInquiryInput = {
   fromStatus?: $Enums.ContactInquiryStatus | null
   toStatus: $Enums.ContactInquiryStatus
   source?: $Enums.ContactInquiryStatusChangeSource
+  adminUserId?: string | null
   createdAt?: Date | string
 }
 
@@ -457,6 +571,7 @@ export type ContactInquiryStatusEventUpdateWithoutContactInquiryInput = {
   toStatus?: Prisma.EnumContactInquiryStatusFieldUpdateOperationsInput | $Enums.ContactInquiryStatus
   source?: Prisma.EnumContactInquiryStatusChangeSourceFieldUpdateOperationsInput | $Enums.ContactInquiryStatusChangeSource
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  adminUser?: Prisma.AdminUserUpdateOneWithoutContactInquiryStatusEventsNestedInput
 }
 
 export type ContactInquiryStatusEventUncheckedUpdateWithoutContactInquiryInput = {
@@ -464,11 +579,49 @@ export type ContactInquiryStatusEventUncheckedUpdateWithoutContactInquiryInput =
   fromStatus?: Prisma.NullableEnumContactInquiryStatusFieldUpdateOperationsInput | $Enums.ContactInquiryStatus | null
   toStatus?: Prisma.EnumContactInquiryStatusFieldUpdateOperationsInput | $Enums.ContactInquiryStatus
   source?: Prisma.EnumContactInquiryStatusChangeSourceFieldUpdateOperationsInput | $Enums.ContactInquiryStatusChangeSource
+  adminUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ContactInquiryStatusEventUncheckedUpdateManyWithoutContactInquiryInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  fromStatus?: Prisma.NullableEnumContactInquiryStatusFieldUpdateOperationsInput | $Enums.ContactInquiryStatus | null
+  toStatus?: Prisma.EnumContactInquiryStatusFieldUpdateOperationsInput | $Enums.ContactInquiryStatus
+  source?: Prisma.EnumContactInquiryStatusChangeSourceFieldUpdateOperationsInput | $Enums.ContactInquiryStatusChangeSource
+  adminUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ContactInquiryStatusEventCreateManyAdminUserInput = {
+  id?: string
+  contactInquiryId: string
+  fromStatus?: $Enums.ContactInquiryStatus | null
+  toStatus: $Enums.ContactInquiryStatus
+  source?: $Enums.ContactInquiryStatusChangeSource
+  createdAt?: Date | string
+}
+
+export type ContactInquiryStatusEventUpdateWithoutAdminUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fromStatus?: Prisma.NullableEnumContactInquiryStatusFieldUpdateOperationsInput | $Enums.ContactInquiryStatus | null
+  toStatus?: Prisma.EnumContactInquiryStatusFieldUpdateOperationsInput | $Enums.ContactInquiryStatus
+  source?: Prisma.EnumContactInquiryStatusChangeSourceFieldUpdateOperationsInput | $Enums.ContactInquiryStatusChangeSource
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  contactInquiry?: Prisma.ContactInquiryUpdateOneRequiredWithoutStatusHistoryNestedInput
+}
+
+export type ContactInquiryStatusEventUncheckedUpdateWithoutAdminUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  contactInquiryId?: Prisma.StringFieldUpdateOperationsInput | string
+  fromStatus?: Prisma.NullableEnumContactInquiryStatusFieldUpdateOperationsInput | $Enums.ContactInquiryStatus | null
+  toStatus?: Prisma.EnumContactInquiryStatusFieldUpdateOperationsInput | $Enums.ContactInquiryStatus
+  source?: Prisma.EnumContactInquiryStatusChangeSourceFieldUpdateOperationsInput | $Enums.ContactInquiryStatusChangeSource
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ContactInquiryStatusEventUncheckedUpdateManyWithoutAdminUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  contactInquiryId?: Prisma.StringFieldUpdateOperationsInput | string
   fromStatus?: Prisma.NullableEnumContactInquiryStatusFieldUpdateOperationsInput | $Enums.ContactInquiryStatus | null
   toStatus?: Prisma.EnumContactInquiryStatusFieldUpdateOperationsInput | $Enums.ContactInquiryStatus
   source?: Prisma.EnumContactInquiryStatusChangeSourceFieldUpdateOperationsInput | $Enums.ContactInquiryStatusChangeSource
@@ -483,8 +636,10 @@ export type ContactInquiryStatusEventSelect<ExtArgs extends runtime.Types.Extens
   fromStatus?: boolean
   toStatus?: boolean
   source?: boolean
+  adminUserId?: boolean
   createdAt?: boolean
   contactInquiry?: boolean | Prisma.ContactInquiryDefaultArgs<ExtArgs>
+  adminUser?: boolean | Prisma.ContactInquiryStatusEvent$adminUserArgs<ExtArgs>
 }, ExtArgs["result"]["contactInquiryStatusEvent"]>
 
 export type ContactInquiryStatusEventSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -493,8 +648,10 @@ export type ContactInquiryStatusEventSelectCreateManyAndReturn<ExtArgs extends r
   fromStatus?: boolean
   toStatus?: boolean
   source?: boolean
+  adminUserId?: boolean
   createdAt?: boolean
   contactInquiry?: boolean | Prisma.ContactInquiryDefaultArgs<ExtArgs>
+  adminUser?: boolean | Prisma.ContactInquiryStatusEvent$adminUserArgs<ExtArgs>
 }, ExtArgs["result"]["contactInquiryStatusEvent"]>
 
 export type ContactInquiryStatusEventSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -503,8 +660,10 @@ export type ContactInquiryStatusEventSelectUpdateManyAndReturn<ExtArgs extends r
   fromStatus?: boolean
   toStatus?: boolean
   source?: boolean
+  adminUserId?: boolean
   createdAt?: boolean
   contactInquiry?: boolean | Prisma.ContactInquiryDefaultArgs<ExtArgs>
+  adminUser?: boolean | Prisma.ContactInquiryStatusEvent$adminUserArgs<ExtArgs>
 }, ExtArgs["result"]["contactInquiryStatusEvent"]>
 
 export type ContactInquiryStatusEventSelectScalar = {
@@ -513,24 +672,29 @@ export type ContactInquiryStatusEventSelectScalar = {
   fromStatus?: boolean
   toStatus?: boolean
   source?: boolean
+  adminUserId?: boolean
   createdAt?: boolean
 }
 
-export type ContactInquiryStatusEventOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "contactInquiryId" | "fromStatus" | "toStatus" | "source" | "createdAt", ExtArgs["result"]["contactInquiryStatusEvent"]>
+export type ContactInquiryStatusEventOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "contactInquiryId" | "fromStatus" | "toStatus" | "source" | "adminUserId" | "createdAt", ExtArgs["result"]["contactInquiryStatusEvent"]>
 export type ContactInquiryStatusEventInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   contactInquiry?: boolean | Prisma.ContactInquiryDefaultArgs<ExtArgs>
+  adminUser?: boolean | Prisma.ContactInquiryStatusEvent$adminUserArgs<ExtArgs>
 }
 export type ContactInquiryStatusEventIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   contactInquiry?: boolean | Prisma.ContactInquiryDefaultArgs<ExtArgs>
+  adminUser?: boolean | Prisma.ContactInquiryStatusEvent$adminUserArgs<ExtArgs>
 }
 export type ContactInquiryStatusEventIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   contactInquiry?: boolean | Prisma.ContactInquiryDefaultArgs<ExtArgs>
+  adminUser?: boolean | Prisma.ContactInquiryStatusEvent$adminUserArgs<ExtArgs>
 }
 
 export type $ContactInquiryStatusEventPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "ContactInquiryStatusEvent"
   objects: {
     contactInquiry: Prisma.$ContactInquiryPayload<ExtArgs>
+    adminUser: Prisma.$AdminUserPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -538,6 +702,7 @@ export type $ContactInquiryStatusEventPayload<ExtArgs extends runtime.Types.Exte
     fromStatus: $Enums.ContactInquiryStatus | null
     toStatus: $Enums.ContactInquiryStatus
     source: $Enums.ContactInquiryStatusChangeSource
+    adminUserId: string | null
     createdAt: Date
   }, ExtArgs["result"]["contactInquiryStatusEvent"]>
   composites: {}
@@ -934,6 +1099,7 @@ readonly fields: ContactInquiryStatusEventFieldRefs;
 export interface Prisma__ContactInquiryStatusEventClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   contactInquiry<T extends Prisma.ContactInquiryDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ContactInquiryDefaultArgs<ExtArgs>>): Prisma.Prisma__ContactInquiryClient<runtime.Types.Result.GetResult<Prisma.$ContactInquiryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  adminUser<T extends Prisma.ContactInquiryStatusEvent$adminUserArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ContactInquiryStatusEvent$adminUserArgs<ExtArgs>>): Prisma.Prisma__AdminUserClient<runtime.Types.Result.GetResult<Prisma.$AdminUserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -968,6 +1134,7 @@ export interface ContactInquiryStatusEventFieldRefs {
   readonly fromStatus: Prisma.FieldRef<"ContactInquiryStatusEvent", 'ContactInquiryStatus'>
   readonly toStatus: Prisma.FieldRef<"ContactInquiryStatusEvent", 'ContactInquiryStatus'>
   readonly source: Prisma.FieldRef<"ContactInquiryStatusEvent", 'ContactInquiryStatusChangeSource'>
+  readonly adminUserId: Prisma.FieldRef<"ContactInquiryStatusEvent", 'String'>
   readonly createdAt: Prisma.FieldRef<"ContactInquiryStatusEvent", 'DateTime'>
 }
     
@@ -1367,6 +1534,25 @@ export type ContactInquiryStatusEventDeleteManyArgs<ExtArgs extends runtime.Type
    * Limit how many ContactInquiryStatusEvents to delete.
    */
   limit?: number
+}
+
+/**
+ * ContactInquiryStatusEvent.adminUser
+ */
+export type ContactInquiryStatusEvent$adminUserArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AdminUser
+   */
+  select?: Prisma.AdminUserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AdminUser
+   */
+  omit?: Prisma.AdminUserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AdminUserInclude<ExtArgs> | null
+  where?: Prisma.AdminUserWhereInput
 }
 
 /**

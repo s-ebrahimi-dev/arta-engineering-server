@@ -93,7 +93,8 @@ export type EmailOutboxStatus = (typeof EmailOutboxStatus)[keyof typeof EmailOut
 
 export const ContactInquiryStatusChangeSource = {
   SYSTEM: 'SYSTEM',
-  ADMIN_EMAIL_LINK: 'ADMIN_EMAIL_LINK'
+  ADMIN_EMAIL_LINK: 'ADMIN_EMAIL_LINK',
+  ADMIN_DASHBOARD: 'ADMIN_DASHBOARD'
 } as const
 
 export type ContactInquiryStatusChangeSource = (typeof ContactInquiryStatusChangeSource)[keyof typeof ContactInquiryStatusChangeSource]

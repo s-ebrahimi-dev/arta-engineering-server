@@ -8,6 +8,7 @@ import cors, { type CorsOptions } from "cors";
 import quoteRequestRoutes from "./routes/quote-request.routes.js";
 import adminAuthRoutes from "./routes/admin-auth.routes.js";
 import adminQuoteRequestRoutes from "./routes/admin-quote-request.routes.js";
+import adminContactInquiryRoutes from "./routes/admin-contact-inquiry.routes.js";
 import { isAllowedClientOrigin } from "./config/client-origin.config.js";
 import "dotenv/config";
 const app = express();
@@ -36,6 +37,7 @@ app.use("/api/quote-requests", quoteRequestRoutes);
 app.use("/api/contact-inquiries", contactInquiryRoutes);
 app.use("/api/admin-auth", adminAuthRoutes);
 app.use("/api/admin/quote-requests", adminQuoteRequestRoutes);
+app.use("/api/admin/contact-inquiries", adminContactInquiryRoutes);
 // Application health check
 app.get("/api/health", (_req, res) => {
   res.status(200).json({

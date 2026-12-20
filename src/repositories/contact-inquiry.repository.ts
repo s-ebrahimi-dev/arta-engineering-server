@@ -1,9 +1,14 @@
 import type {
   ContactInquiryAdminActionRecord,
-  ContactInquiryRecord,
+  ContactInquiryAdminDetail,
+  ContactInquiryAdminListInput,
+  ContactInquiryAdminListResult,
+  ContactInquiryAdminStats,
+  ContactInquiryAdminStatusUpdateRecord,
   ContactInquiryTrackingRecord,
   CreateContactInquiryRecord,
   CreateContactInquiryRepositoryResult,
+  UpdateContactInquiryStatusForAdminInput,
   UpdateContactInquiryStatusFromAdminActionInput,
   UpdateContactInquiryStatusFromAdminActionResult,
 } from "../features/contact-inquiries/types.js";
@@ -29,4 +34,20 @@ export interface ContactInquiryRepository {
   updateStatusFromAdminAction(
     input: UpdateContactInquiryStatusFromAdminActionInput,
   ): Promise<UpdateContactInquiryStatusFromAdminActionResult>;
+
+  // Find Contact Inquiries for Admin Dashboard
+  findManyForAdmin(
+    input: ContactInquiryAdminListInput,
+  ): Promise<ContactInquiryAdminListResult>;
+
+  // Find Contact Inquiry Details for Admin Dashboard
+  findByIdForAdmin(id: string): Promise<ContactInquiryAdminDetail | null>;
+
+  // Get Contact Inquiry Statistics for Admin Dashboard
+  getAdminStats(): Promise<ContactInquiryAdminStats>;
+
+  // Update Contact Inquiry Status from Admin Dashboard
+  updateStatusForAdmin(
+    input: UpdateContactInquiryStatusForAdminInput,
+  ): Promise<ContactInquiryAdminStatusUpdateRecord | null>;
 }
